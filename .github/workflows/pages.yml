@@ -44,9 +44,10 @@ jobs:
           "./renpy-${RENPY_VERSION}-sdk/renpy.sh" yeyan_game lint 2>&1 | tail -n 80
 
       - name: 构建网页版
+        working-directory: renpy-${{ env.RENPY_VERSION }}-sdk
         run: |
-          "./renpy-${RENPY_VERSION}-sdk/renpy.sh" launcher web_build yeyan_game --destination "$PWD/site"
-          ls -la site | head -30
+          ./renpy.sh launcher web_build "$GITHUB_WORKSPACE/yeyan_game" --destination "$GITHUB_WORKSPACE/site"
+          ls -la "$GITHUB_WORKSPACE/site" | head -30
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

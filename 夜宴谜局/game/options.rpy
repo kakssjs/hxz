@@ -4,11 +4,7 @@ define config.name = _("夜宴谜局")
 define gui.show_name = True
 define config.version = "0.1"
 
-define gui.about = _("改编自《韩熙载夜宴图》的互动推理叙事游戏。
-
-当前版本包含第一至第三幕，第四、五幕正在创作中。
-
-玩法节奏参考《火影忍者》手游“赤夜前夕”关卡，仅借鉴机制，不使用其人物、台词与美术。")
+define gui.about = _("改编自《韩熙载夜宴图》的互动推理叙事游戏。\n\n当前版本包含第一至第三幕，第四、五幕正在创作中。\n\n玩法节奏参考《火影忍者》手游“赤夜前夕”关卡，仅借鉴机制，不使用其人物、台词与美术。")
 
 define build.name = "yeyan_miju"
 
