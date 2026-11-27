@@ -4,17 +4,17 @@
 label start:
     scene black
     with dissolve
-    centered u"{color=#d8c9a8}夜宴谜局{/color}\n{size=-6}改编自《韩熙载夜宴图》{/size}"
+    centered "{color=#d8c9a8}夜宴谜局{/color}\n{size=-6}改编自《韩熙载夜宴图》{/size}"
     pause 1.5
     scene black with dissolve
-    narrator_c u"你是顾画师，画院待诏。今夜奉命暗访韩府夜宴，一边作画，一边替朝廷辨认席间的暗探。"
-    narrator_c u"随行的只有阿簪——她不是席上的人，只负责在你耳边提个醒。"
+    narrator_c "你是顾画师，画院待诏。今夜奉命暗访韩府夜宴，一边作画，一边替朝廷辨认席间的暗探。"
+    narrator_c "随行的只有阿簪——她不是席上的人，只负责在你耳边提个醒。"
     jump act1_start
 
 ## 第四幕【清吹】与第五幕【散宴】剧本尚未定稿（见 工作大纲.md 第五、六节的提案细纲）
 ## 定稿后在此替换为正式内容，当前先给一个过场占位，避免原型在第三幕后直接崩溃
 label act4_start:
     scene bg exposed
-    centered u"{color=#d8c9a8}第四幕【清吹】、第五幕【散宴】剧本待编剧定稿后补全{/color}\n{size=-6}（当前原型到第三幕结束）{/size}"
+    centered "{color=#d8c9a8}第四幕【清吹】、第五幕【散宴】剧本待编剧定稿后补全{/color}\n{size=-6}（当前原型到第三幕结束）{/size}"
     pause 2.0
     return

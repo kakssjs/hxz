@@ -33,17 +33,31 @@ D:\chatgpt\hxz\
 │       ├─ script.rpy       游戏入口（start 标签），接到第一幕
 │       ├─ variables.rpy    状态/线索/flag 的底层函数
 │       ├─ characters.rpy   角色定义与素材图片路径
+│       ├─ gui.rpy / screens.rpy / gui/   界面（取自 Ren'Py SDK 模板，已改为中文字体和可滚动选项）
+│       ├─ fonts/           思源黑体（Source Han Sans，SDK 自带），用于中文显示
+│       ├─ tl/schinese/     Ren'Py 自带的简体中文界面翻译
 │       ├─ act1.rpy         第一幕【听乐】完整交互实现
 │       ├─ act2.rpy         第二幕【观舞】完整交互实现
 │       ├─ act3.rpy         第三幕【暂歇】完整交互实现（产出袖中密笺）
 │       ├─ options.rpy      游戏名称/存档目录等选项
-│       └─ images/          已处理好的背景与人物立绘裁切图
+│       └─ images/          背景（1280x720）与 11 个角色的透明底半身像
+├─ .github/workflows/pages.yml   自动构建网页版并发布到 GitHub Pages
 ├─ renpy-8.3.3-sdk/         Ren'Py 官方 SDK（已解压，用于打开/运行项目）
 ├─ *.jpg / *.png            原始环境图与人物三视图（约60张，素材源文件）
 └─ *.mp4                    参考/测试渲染视频（约17个）
 ```
 
-## 怎么运行这个原型
+## 在线试玩（网页版）
+
+仓库带有一个 GitHub Actions 工作流（`.github/workflows/pages.yml`）。每次推送到 `main`，它会在 GitHub 的服务器上用 Ren'Py 官方的网页导出功能构建游戏，并发布到 GitHub Pages。发布成功后，试玩地址是：
+
+**https://kakssjs.github.io/hxz/**
+
+首次使用需要在仓库页面做一次设置：Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。之后在仓库的 Actions 页面可以看到构建进度和日志，首次构建通常需要几分钟。
+
+> 这套网页构建流程我还没有实际跑通过。本机的 Ren'Py 可执行文件被权限机制拦住，没法本地试构建，所以第一次真正的构建会发生在 GitHub 上。如果 Actions 里显示失败，把日志发给我，我来修。
+
+## 怎么在本机运行这个原型
 
 1. 双击 `renpy-8.3.3-sdk\renpy.exe`，打开 Ren'Py 启动器（launcher）。
 2. 在启动器里点"添加项目"，选择 `夜宴谜局` 这个文件夹。

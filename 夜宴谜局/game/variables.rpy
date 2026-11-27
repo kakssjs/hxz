@@ -18,8 +18,6 @@ init python:
         store.act3_elapsed = 0
         new_game_state()
 
-define clue_names = {}
-
 init python:
     def spend_time(n):
         store.ke_left = max(0, store.ke_left - n)
@@ -31,7 +29,7 @@ init python:
         if key not in store.clues:
             store.clues.add(key)
             store.clue_order.append(label)
-            renpy.notify(u"解锁线索：" + label)
+            renpy.notify("解锁线索：" + label)
 
     def has_clue(key):
         return key in store.clues

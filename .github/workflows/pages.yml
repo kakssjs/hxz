@@ -1,0 +1,64 @@
+name: 构建网页版并发布到 GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "夜宴谜局/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  RENPY_VERSION: "8.3.3"
+  SDL_VIDEODRIVER: dummy
+  SDL_AUDIODRIVER: dummy
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下载 Ren'Py SDK 与网页支持组件
+        run: |
+          curl -fsSL -o sdk.tar.bz2 "https://www.renpy.org/dl/${RENPY_VERSION}/renpy-${RENPY_VERSION}-sdk.tar.bz2"
+          tar xjf sdk.tar.bz2
+          curl -fsSL -o web.zip "https://www.renpy.org/dl/${RENPY_VERSION}/renpy-${RENPY_VERSION}-web.zip"
+          unzip -q web.zip -d "renpy-${RENPY_VERSION}-sdk"
+
+      - name: 复制项目到纯 ASCII 路径
+        run: cp -r 夜宴谜局 yeyan_game
+
+      - name: 脚本检查（lint，仅输出报告，不阻断构建）
+        continue-on-error: true
+        run: |
+          "./renpy-${RENPY_VERSION}-sdk/renpy.sh" yeyan_game lint 2>&1 | tail -n 80
+
+      - name: 构建网页版
+        run: |
+          "./renpy-${RENPY_VERSION}-sdk/renpy.sh" launcher web_build yeyan_game --destination "$PWD/site"
+          ls -la site | head -30
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
