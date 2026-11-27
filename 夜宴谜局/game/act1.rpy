@@ -1,0 +1,354 @@
+## 第一幕【听乐】——权威文本来自 前三幕对话(1).docx，本文件是忠实的交互实现
+## 不改写原文剧情，仅把文字脚本转成 Ren'Py 的可点击流程
+
+label act1_start:
+    $ reset_all_state()
+    scene bg act1
+    show azan at truecenter
+    a u"先看座次，再听问话。别一上来就盯着某个人看，被人发现你在打量，这画就画不成了。"
+    hide azan
+    jump act1_hub
+
+label act1_hub:
+    if store.ke_left <= 0:
+        jump act1_timeup
+    if store.exposed_this_act:
+        jump act1_exposed
+    menu:
+        u"【第一幕·听乐】剩余 [ke_left] 刻 —— 选择要做的事"
+
+        u"搜证：坐榻（罗汉床）" if not flag("seen_zuota"):
+            $ spend_time(1)
+            $ set_flag("seen_zuota")
+            scene bg act1
+            a u"榻为尊贵坐具，同榻者为上宾。你看，韩熙载和郎粲坐在一起。郎粲虽是状元，但能上主榻，说明韩公很给他面子。"
+            $ learn_clue("zuoci_zunbei", u"同榻尊卑")
+            jump act1_hub
+
+        u"搜证：靠背椅（灯挂椅）" if not flag("seen_dengguayi"):
+            $ spend_time(1)
+            $ set_flag("seen_dengguayi")
+            a u"这是高型坐具，坐在这种椅子上的人，身份不如榻上，但位置极好。你看朱铣，坐得不远不近，正好能听清主人说的每一句话。"
+            $ learn_clue("liexi_qinshu", u"列席亲疏")
+            jump act1_hub
+
+        u"搜证：曲颈琵琶（李姬怀中）" if not flag("seen_pipa"):
+            $ spend_time(1)
+            $ set_flag("seen_pipa")
+            a u"曲颈琵琶，自西域传入，竖抱拨弦。这满屋子人，其实都在看这把琴。"
+            $ learn_clue("qujing_pipa", u"曲颈琵琶")
+            jump act1_hub
+
+        u"搜证：檀木拍板（李家明手中）" if not flag("seen_paiban"):
+            $ spend_time(1)
+            $ set_flag("seen_paiban")
+            a u"檀木拍板，分握两手撞击，控着全场的节奏。李家明手稳，耳朵也尖，这席间谁多说了半句话，他准能记住。"
+            $ learn_clue("paiban", u"拍板")
+            jump act1_hub
+
+        u"搜证：彩绘山水屏风" if not flag("seen_pingfeng"):
+            $ spend_time(1)
+            $ set_flag("seen_pingfeng")
+            a u"屏风既分隔段落，又作画中画。这屏风后头能藏人，也能偷听。待会儿第四幕，你少不了要往屏风后头钻。"
+            $ learn_clue("pingfeng_zhangmu", u"屏风障目")
+            jump act1_hub
+
+        u"搜证：宴饮长桌与矮几" if not flag("seen_chazhan"):
+            $ spend_time(1)
+            $ set_flag("seen_chazhan")
+            a u"茶盏和酒盏分列，注子在温碗里温着。你一碰这桌子，旁边添茶的侍女可就记住你了。"
+            $ learn_clue("zhuzi_wenwan", u"注子温碗与茶盏")
+            $ set_flag("shinv_remembers")
+            jump act1_hub
+
+        u"张望：床榻与帷帐（内寝区域）":
+            $ n = store.chuangta_click_count.get(1, 0) + 1
+            $ store.chuangta_click_count[1] = n
+            if n == 1 and elapsed() < 10:
+                $ spend_time(1)
+                $ set_flag("seen_chuangta")
+                a u"内寝边界，外客不宜久留。离远点看，别过去。"
+                $ learn_clue("neiqin_bianjie", u"内寝边界")
+            else:
+                $ mark_exposed(u"连续张望内寝，被舒雅当场拦下")
+                jump act1_exposed
+            jump act1_hub
+
+        u"搜证：红漆羯鼓（鼓架）" if not flag("seen_jiegu"):
+            $ spend_time(1)
+            $ set_flag("seen_jiegu")
+            a u"羯鼓。现在还没人敲，等会儿主人要亲自击鼓。他一敲鼓，这满堂的视线就要乱。"
+            $ learn_clue("jiegu", u"羯鼓")
+            jump act1_hub
+
+        u"向阿簪领取辛夷花" if not store.has_flower:
+            $ store.has_flower = True
+            a u"花能搭桥。赠给谁，谁才愿意听你的试探话。但别乱送，送错人，聪明的可就不理你了。"
+            jump act1_hub
+
+        u"开启视线网络（不耗刻）":
+            scene bg act1 with dissolve
+            if flag("seen_dengguayi"):
+                narrator_c u"多数人看琵琶，朱铣看韩熙载——视线更清晰：你还看到朱铣那条不看舞的轨迹。"
+                $ learn_clue("bukan_wu_de_ren_pre", u"不看舞的人（前置）")
+            else:
+                narrator_c u"多数人看琵琶，朱铣看韩熙载。"
+            jump act1_hub
+
+        u"去找郎粲":
+            jump act1_langcan
+
+        u"去找朱铣":
+            jump act1_zhuxian
+
+        u"去找陈致雍":
+            jump act1_chenzhiyong
+
+        u"去找李家明":
+            jump act1_lijiaming
+
+        u"去找李姬":
+            jump act1_liji
+
+        u"去找王屋山":
+            jump act1_wangwushan
+
+        u"去找舒雅":
+            jump act1_shuya
+
+        u"去找韩熙载":
+            jump act1_hanxizai
+
+        u"（时间紧了，直接前往第二幕）" if store.ke_left <= 2:
+            jump act2_start
+
+## ---------------- 郎粲 ----------------
+label act1_langcan:
+    show lang
+    menu:
+        u"如何与郎粲交谈？"
+
+        u"闲聊":
+            $ spend_time(1)
+            if flag("seen_zuota"):
+                lang_c u"新科状元登第，人人道我前程似锦！顾兄也是来听曲的？你看这榻上，视野最好，韩公特意邀我同坐。"
+                a u"他话锋全在自己功名上，一个字没问韩公近期见了谁。这种满脑子只有自己的，多半不是密探。"
+                $ learn_clue("hongxingyu_langcan", u"红鲱鱼初筛·郎粲")
+            else:
+                lang_c u"顾兄也来听曲？李姬这琵琶弹得好。"
+                a u"他连自己坐主榻都不提。你先去看看座次，再来探他，能听出不一样的话。"
+
+        u"赠花+试探" if store.has_flower:
+            $ spend_time(3)
+            $ store.gave_flower_set.add("langcan")
+            gh u"（递上辛夷花，试探问）韩公近来常接外客？"
+            lang_c u"外客？这夜夜笙歌的，哪天没客？不过北地来的倒是少见，多是些江南名士。顾兄问这个作甚？莫非也想攀个门路？"
+            a u"答得坦荡，没觉得这问题敏感。他要是密探，哪敢这么大声嚷‘北地少见’。"
+
+        u"诘问（高危）":
+            $ spend_time(3)
+            gh u"你可知韩公是否与外臣结党？"
+            lang_c u"顾画师，你这话可不好乱说！今夜是风雅局，莫谈国事！"
+            a u"状元郎这一嗓子，全席都知道你在试探了。"
+            $ mark_exposed(u"诘问郎粲，惹得满场侧目")
+            hide lang
+            jump act1_exposed
+
+        u"（离开，回到场景）":
+            pass
+    hide lang
+    jump act1_hub
+
+## ---------------- 朱铣 ----------------
+label act1_zhuxian:
+    show zhu
+    menu:
+        u"如何与朱铣交谈？"
+
+        u"闲聊":
+            $ spend_time(1)
+            zhu_c u"顾画师今夜是奉诏观乐，还是私人赴宴？画院待诏，平日可不常来这等喧闹之地。"
+            a u"他在反探你的底细。别交底，随便应付过去。"
+
+        u"赠花+试探" if store.has_flower:
+            if "langcan" in store.gave_flower_set:
+                $ spend_time(1)
+                zhu_c u"顾画师与郎状元相熟？这花，还是留给状元郎吧。"
+                a u"赠错花了。后续对朱铣诘问的露相概率会翻倍。"
+                $ learn_clue("zengcuo_huashi", u"赠错花识")
+                $ set_flag("zhuxian_wary_from_flower")
+            elif elapsed() <= 4:
+                $ spend_time(3)
+                $ store.gave_flower_set.add("zhuxian")
+                zhu_c u"辛夷？顾画师好雅兴。韩公近日堂上客多，不过多为风月茶酒。至于北地来的书信？顾画师若是想听北地旧事，怕是找错人了。"
+                a u"他不接‘北地书信’的话茬，反而用‘北地旧事’来反试你。这人滴水不漏。"
+                $ learn_clue("fanpao_huatou", u"反抛话头")
+            else:
+                $ spend_time(3)
+                $ store.gave_flower_set.add("zhuxian")
+                zhu_c u"（接过花，扫了一眼你）风月茶酒而已，何足挂齿。"
+                a u"太晚了，他已经起了防备。"
+                $ set_flag("zhuxian_wary_late")
+
+        u"诘问（极高危）":
+            $ spend_time(3)
+            gh u"你方才为何问北地书信？"
+            zhu_c u"（收笑，眼神锐利如刀）顾待诏不观乐，倒像在核客簿。画院待诏，何时兼了内廷的差事？"
+            a u"被他看穿了。"
+            $ mark_exposed(u"直接诘问朱铣，被其借敬茶挡住视线识破")
+            hide zhu
+            jump act1_exposed
+
+        u"（离开，回到场景）":
+            pass
+    hide zhu
+    jump act1_hub
+
+## ---------------- 陈致雍 ----------------
+label act1_chenzhiyong:
+    show chen
+    menu:
+        u"如何与陈致雍交谈？"
+
+        u"闲聊":
+            $ spend_time(1)
+            chen_c u"座次衣冠自有礼制，乐起当肃容。你看那榻上两人，便是贵客。外客列席，不可越次。"
+            a u"这人把规矩看得比命大。掌礼仪的，没密奏渠道，不用在他身上费时辰。"
+            $ learn_clue("hongxingyu_chenzhiyong", u"红鲱鱼初筛·陈致雍")
+            $ set_flag("talked_chen")
+
+        u"赠花+试探" if store.has_flower:
+            $ spend_time(3)
+            $ store.gave_flower_set.add("chenzhiyong")
+            gh u"韩公近来可接北地信使？"
+            chen_c u"荒唐！夜宴乃雅集，岂容外臣私相传递？若有此事，礼法难容！顾画师莫要听信小人流言。"
+            a u"他真生气了。看他这反应，不像是装的。"
+
+        u"（离开，回到场景）":
+            pass
+    hide chen
+    jump act1_hub
+
+## ---------------- 李家明 ----------------
+label act1_lijiaming:
+    show lijiaming
+    menu:
+        u"如何与李家明交谈？"
+
+        u"闲聊":
+            $ spend_time(1)
+            if flag("seen_paiban") or flag("talked_chen"):
+                lijm_c u"顾画师也懂拍板？这板我执了十年。今夜曲目我都记着，谁爱听哪一段、谁先来的，我心里有数。"
+                a u"百事通。不过，记性太好，容易让人觉得他别有用心。"
+                $ learn_clue("yueqi_yinhua", u"乐器引话")
+            else:
+                lijm_c u"顾画师，听曲，听曲。"
+
+        u"赠花+试探" if store.has_flower:
+            $ spend_time(3)
+            $ store.gave_flower_set.add("lijiaming")
+            lijm_c u"（压低声音）北地信使？这我倒没留意。不过啊，方才开席前，朱紫微郎在廊下站了许久，不知是不是在等什么人……"
+            a u"他像个消息贩子，什么都往外倒。但他只说了朱铣，没提书信，听着像真的。"
+
+        u"（离开，回到场景）":
+            pass
+    hide lijiaming
+    jump act1_hub
+
+## ---------------- 李姬 ----------------
+label act1_liji:
+    show liji
+    menu:
+        u"如何与李姬交谈？"
+
+        u"闲聊":
+            $ spend_time(1)
+            liji_c u"曲颈琵琶，竖抱拨弦。顾画师若想听曲，小女子便弹。"
+            a u"她只谈琴，不抬头看人。满席的暗流，她大概不想卷进去。"
+
+        u"赠花+试探" if store.has_flower:
+            $ spend_time(3)
+            $ store.gave_flower_set.add("liji")
+            gh u"李姬可知韩公近日见的客？"
+            narrator_c u"（李姬手指一滑，弦上失手，短促一声。她慌忙按住，抬头看了一眼朱铣的方向，又迅速低下。）"
+            a u"你看，你一问，她就慌了。她方才看的那一眼，是朱铣。"
+            $ learn_clue("liji_yanshen", u"李姬视线")
+            $ set_flag("liji_looked_zhuxian")
+
+        u"（离开，回到场景）":
+            pass
+    hide liji
+    jump act1_hub
+
+## ---------------- 王屋山 ----------------
+label act1_wangwushan:
+    show wangwushan
+    menu:
+        u"如何与王屋山交谈？"
+
+        u"闲聊":
+            $ spend_time(1)
+            wws_c u"奴家只等鼓点。鼓响，便舞。"
+            a u"她安静得像画里人。等会儿观舞，你得多看她。"
+
+        u"赠花+试探" if store.has_flower:
+            $ spend_time(3)
+            narrator_c u"（王屋山摇摇头，不接花，也不答话，只低头摆弄衣角。）"
+            a u"逼不出来的。她只认鼓，不认人。"
+
+        u"（离开，回到场景）":
+            pass
+    hide wangwushan
+    jump act1_hub
+
+## ---------------- 舒雅 ----------------
+label act1_shuya:
+    show shuya
+    if flag("seen_chuangta"):
+        shuya_c u"顾画师请自重，榻边非客位，内寝非外人可近。"
+        a u"他护主心切，防着外客。你方才看过床榻，他已经留意你了。"
+    else:
+        shuya_c u"顾画师，主人今夜宴饮，只谈风月。旁的不必多问。"
+        a u"他护主心切，防着外客。别在他面前乱走动。"
+    $ spend_time(1)
+    hide shuya
+    jump act1_hub
+
+## ---------------- 韩熙载 ----------------
+label act1_hanxizai:
+    show han
+    menu:
+        u"如何与韩熙载交谈？"
+
+        u"闲聊":
+            $ spend_time(1)
+            han_c u"顾画师，来，满饮此杯。今夜这场面，名士风流，佳人琵琶，画下来肯定好看。外头那些烦心事，管他作甚！"
+            a u"‘烦心事管他作甚’，越这么说，说明外头越是烦心。这是反话。"
+            $ learn_clue("fanhua_tingzhe", u"反话听者（前置）")
+
+        u"赠花+试探" if store.has_flower:
+            $ spend_time(3)
+            $ store.gave_flower_set.add("hanxizai")
+            gh u"韩公还关心外客？北地书信？"
+            han_c u"（笑意微僵，但语气更亲热）哦？顾画师还关心外客？北地书信？哎呀，我这里只有李姬的弦、王屋山的舞。书信？没有没有。"
+            a u"他连说了两个‘没有’，这是在挡。他心里明镜似的，知道你是来查他的。"
+            $ learn_clue("han_dangzhu", u"韩公两声没有")
+
+        u"（离开，回到场景）":
+            pass
+    hide han
+    jump act1_hub
+
+## ---------------- 结算 ----------------
+label act1_exposed:
+    scene bg exposed with vpunch
+    a u"[store.exposed_reason]"
+    a u"本轮已得线索保留，已耗时间：[elapsed()] 刻。建议重入：先看座次/先赠花搭桥。"
+    $ store.exposed_this_act = False
+    $ store.ke_left = 12
+    scene bg act1
+    jump act1_hub
+
+label act1_timeup:
+    a u"更漏将尽，这一幕的听乐到此为止。你保留了已有的线索，宴席即将转入观舞。"
+    jump act2_start
