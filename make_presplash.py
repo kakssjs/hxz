@@ -7,8 +7,8 @@ font_path = r"D:\chatgpt\hxz\夜宴谜局\game\fonts\WenKaiGB.ttf"
 GOLD = (201, 164, 92)
 W, H = 1280, 720
 
-painting = Image.open(r"D:\chatgpt\hxz\_webtemp\frame_painting.png").convert("RGB").resize((W, H))
-hall = Image.open(r"D:\chatgpt\hxz\_webtemp\frame_banquet.png").convert("RGB").resize((W, H))
+painting = Image.open(r"D:\chatgpt\hxz\_work_tmp\f18_000.png").convert("RGB").resize((W, H))
+hall = Image.open(r"D:\chatgpt\hxz\_work_tmp\f1409_000.png").convert("RGB").resize((W, H))
 
 # 左右渐变融合：左 1/3 全原画，右 1/3 全 3D，中间柔过渡
 mask = Image.new("L", (W, H))
@@ -17,7 +17,7 @@ for x in range(W):
     v = max(0, min(255, int(t * 255)))
     for y in range(H):
         mask.putpixel((x, y), v)
-img = Image.composite(hall, painting, mask)
+img = painting.copy()  # 加载时只显示古画；进入主菜单才显示新画。
 d = ImageDraw.Draw(img, "RGBA")
 
 # 整体压暗 + 底部渐黑（标题带）

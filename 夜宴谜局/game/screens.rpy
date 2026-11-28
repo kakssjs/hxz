@@ -366,8 +366,8 @@ screen main_menu():
 
     style_prefix "main_menu"
 
-    ## 循环宴会全景视频（menu_bg.webm），静止时回退到定格帧
-    add "mm_movie"
+    ## 主菜单使用新画静帧；宴会探索时才循环视频。
+    add "gui/main_menu_still.jpg"
 
     ## 氛围压暗层
     add "gui/mm_scrim.png"

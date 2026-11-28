@@ -97,3 +97,9 @@ label show_clip_once(clip_img, who, sub="", zoomv=1.0, yal=0.5, dur=4.5, flagnam
         $ set_flag(flagname)
     call show_clip(clip_img, who=who, sub=sub, zoomv=zoomv, yal=yal, dur=dur)
     return
+
+## 宴会全景是持续的视频底层；对话不换场景、不插入全屏人物特写。
+image banquet_movie = Movie(
+    play="videos/menu_bg.webm", loop=True, size=(1280, 720),
+    start_image="images/backgrounds/crowd.jpg",
+    image="images/backgrounds/crowd.jpg")

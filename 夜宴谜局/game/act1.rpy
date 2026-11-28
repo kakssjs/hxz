@@ -36,7 +36,6 @@ label act1_obj_pipa:
     $ spend_time(1)
     $ set_flag("seen_pipa")
     a "曲颈琵琶，自西域传入，竖抱拨弦。这满屋子人，其实都在看这把琴。"
-    call show_clip_once("clip_liji", "李姬", "曲颈琵琶", flagname="clip_act1_pipa")
     $ learn_clue("qujing_pipa", "曲颈琵琶")
     jump act1_hub
 
@@ -98,8 +97,9 @@ label act1_vision:
 
 ## ---------------- 郎粲 ----------------
 label act1_langcan:
-    call show_clip_once("clip_langcan", "郎粲", "新科状元", flagname="clip_act1_langcan")
-    show lang at right
+    show lang at guest_forward(0.605, 0.59)
+    pause 0.65
+    call introduce_guest("lang")
     menu:
         "如何与郎粲交谈？"
 
@@ -136,7 +136,9 @@ label act1_langcan:
 
 ## ---------------- 朱铣 ----------------
 label act1_zhuxian:
-    show zhu at right
+    show zhu at guest_forward(0.665, 0.76)
+    pause 0.65
+    call introduce_guest("zhu")
     menu:
         "如何与朱铣交谈？"
 
@@ -182,7 +184,9 @@ label act1_zhuxian:
 
 ## ---------------- 陈致雍 ----------------
 label act1_chenzhiyong:
-    show chen at right
+    show chen at guest_forward(0.555, 0.47)
+    pause 0.65
+    call introduce_guest("chen")
     menu:
         "如何与陈致雍交谈？"
 
@@ -207,8 +211,9 @@ label act1_chenzhiyong:
 
 ## ---------------- 李家明 ----------------
 label act1_lijiaming:
-    call show_clip_once("clip_lijiaming", "李家明", "教坊副使", flagname="clip_act1_lijiaming")
-    show lijiaming at right
+    show lijiaming at guest_forward(0.462, 0.48)
+    pause 0.65
+    call introduce_guest("lijiaming")
     menu:
         "如何与李家明交谈？"
 
@@ -234,7 +239,9 @@ label act1_lijiaming:
 
 ## ---------------- 李姬 ----------------
 label act1_liji:
-    show liji at right
+    show liji at guest_forward(0.115, 0.75)
+    pause 0.65
+    call introduce_guest("liji")
     menu:
         "如何与李姬交谈？"
 
@@ -259,7 +266,9 @@ label act1_liji:
 
 ## ---------------- 王屋山 ----------------
 label act1_wangwushan:
-    show wangwushan at right
+    show wangwushan at guest_forward(0.7, 0.8)
+    pause 0.65
+    call introduce_guest("wangwushan")
     menu:
         "如何与王屋山交谈？"
 
@@ -280,7 +289,9 @@ label act1_wangwushan:
 
 ## ---------------- 舒雅 ----------------
 label act1_shuya:
-    show shuya at right
+    show shuya at guest_forward(0.345, 0.47)
+    pause 0.65
+    call introduce_guest("shuya")
     if flag("seen_chuangta"):
         shuya_c "顾画师请自重，榻边非客位，内寝非外人可近。"
         a "他护主心切，防着外客。你方才看过床榻，他已经留意你了。"
@@ -293,8 +304,9 @@ label act1_shuya:
 
 ## ---------------- 韩熙载 ----------------
 label act1_hanxizai:
-    call show_clip_once("clip_han_rise", "韩熙载", "夜宴主人", flagname="clip_act1_han")
-    show han at right
+    show han at guest_forward(0.265, 0.7)
+    pause 0.65
+    call introduce_guest("han")
     menu:
         "如何与韩熙载交谈？"
 

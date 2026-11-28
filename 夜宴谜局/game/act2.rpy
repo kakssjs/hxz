@@ -10,7 +10,6 @@ label act2_start:
     show azan at truecenter
     a "鼓声一响，人就容易乱。狂欢是狂欢，罪状是罪状。别被热闹带着走，盯住那些不凑热闹的人。"
     hide azan
-    call show_clip_once("clip_wuwu", "王屋山", "六幺舞", flagname="clip_act2_wuwu")
     jump act2_hub
 
 label act2_hub:
@@ -76,8 +75,9 @@ label act2_obj_deming_gone:
 
 ## ---------------- 德明和尚 ----------------
 label act2_deming:
-    call show_clip_once("clip_deming2", "德明和尚", "方外客", flagname="clip_act2_deming")
-    show deming at right
+    show deming at guest_forward(0.555, 0.47)
+    pause 0.65
+    call introduce_guest("deming")
     if elapsed() <= 7:
         menu:
             "如何与德明交谈？"
@@ -115,7 +115,9 @@ label act2_deming:
 
 ## ---------------- 朱铣 ----------------
 label act2_zhuxian:
-    show zhu at right
+    show zhu at guest_forward(0.665, 0.76)
+    pause 0.65
+    call introduce_guest("zhu")
     menu:
         "如何与朱铣交谈？"
 
@@ -164,8 +166,9 @@ label act2_zhuxian:
 
 ## ---------------- 韩熙载 ----------------
 label act2_hanxizai:
-    call show_clip_once("clip_han_tall", "韩熙载", "击鼓自污", zoomv=0.5, yal=0.46, flagname="clip_act2_han")
-    show han at right
+    show han at guest_forward(0.265, 0.7)
+    pause 0.65
+    call introduce_guest("han")
     menu:
         "如何与韩熙载交谈？"
 
@@ -195,7 +198,9 @@ label act2_hanxizai:
 
 ## ---------------- 王屋山 ----------------
 label act2_wangwushan:
-    show wangwushan at right
+    show wangwushan at guest_forward(0.7, 0.8)
+    pause 0.65
+    call introduce_guest("wangwushan")
     menu:
         "如何与王屋山交谈？"
 
@@ -221,7 +226,9 @@ label act2_wangwushan:
 
 ## ---------------- 舒雅 ----------------
 label act2_shuya:
-    show shuya at right
+    show shuya at guest_forward(0.345, 0.47)
+    pause 0.65
+    call introduce_guest("shuya")
     $ spend_time(1)
     if flag("act2_watched_zhuxian"):
         shuya_c "主人击鼓尽兴，各位请看舞步便是。画师看舞便好，席间人事，主人自有分寸。"
@@ -235,7 +242,9 @@ label act2_shuya:
 
 ## ---------------- 李家明 ----------------
 label act2_lijiaming:
-    show lijiaming at right
+    show lijiaming at guest_forward(0.462, 0.48)
+    pause 0.65
+    call introduce_guest("lijiaming")
     menu:
         "如何与李家明交谈？"
 

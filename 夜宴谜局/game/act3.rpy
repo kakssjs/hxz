@@ -69,7 +69,9 @@ label act3_obj_yuandun:
 
 ## ---------------- 朱铣：按袖藏笺核心交互 ----------------
 label act3_zhuxian:
-    show zhu at right
+    show zhu at guest_forward(0.665, 0.76)
+    pause 0.65
+    call introduce_guest("zhu")
     $ zx_wary = flag("zhuxian_wary_from_flower") or flag("zhuxian_wary_late") or has_clue("zengcuo_huashi") or flag("act2_exposed_on_zhuxian")
     $ in_window = elapsed() >= (3 if zx_wary else 6) and elapsed() <= (5 if zx_wary else 8)
     menu:
@@ -132,7 +134,9 @@ label act3_zhuxian:
 
 ## ---------------- 李家明 ----------------
 label act3_lijiaming:
-    show lijiaming at right
+    show lijiaming at guest_forward(0.462, 0.48)
+    pause 0.65
+    call introduce_guest("lijiaming")
     menu:
         "如何与李家明交谈？"
 
@@ -154,7 +158,9 @@ label act3_lijiaming:
 
 ## ---------------- 舒雅 ----------------
 label act3_shuya:
-    show shuya at right
+    show shuya at guest_forward(0.345, 0.47)
+    pause 0.65
+    call introduce_guest("shuya")
     $ spend_time(1)
     shuya_c "内寝边界，外客不宜久留。请诸位移到外间饮茶。"
     a "他是在赶人，也是在护主。你如果跟他混个脸熟，他待会儿能帮你挡挡别人的视线。"
@@ -172,8 +178,9 @@ label act3_shinv:
 
 ## ---------------- 韩熙载 ----------------
 label act3_hanxizai:
-    call show_clip_once("clip_han_sit", "韩熙载", "半刻安生", flagname="clip_act3_han")
-    show han at right
+    show han at guest_forward(0.265, 0.7)
+    pause 0.65
+    call introduce_guest("han")
     $ spend_time(1)
     han_c "（半靠在榻上，眼神迷离）哎呀，顾画师，这舞一停，人就像散了架。人生啊，不就是图个这半刻的安生吗？"
     a "他半醉半醒。这句‘半刻安生’，是真话。他累了。"
@@ -182,11 +189,15 @@ label act3_hanxizai:
 
 ## ---------------- 王屋山 / 李姬 ----------------
 label act3_women:
-    show wangwushan at right
+    show wangwushan at guest_forward(0.7, 0.8)
+    pause 0.65
+    call introduce_guest("wangwushan")
     $ spend_time(1)
     wws_c "舞罢了，只想歇息。"
     hide wangwushan
-    show liji at right
+    show liji at guest_forward(0.115, 0.75)
+    pause 0.65
+    call introduce_guest("liji")
     liji_c "画师，可要听曲？"
     a "她们都累了，这里是男人们的事。"
     hide liji

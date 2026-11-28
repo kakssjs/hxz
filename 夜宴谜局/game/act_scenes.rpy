@@ -1,9 +1,9 @@
 ## 场景点触枢纽（v0.4 交互重做）
 ## 三幕的"选择要做的事"菜单改为宴会全景点触：
-## - 金色墨点标记人物与物件，点人交谈、点物搜证
+## - 透明热区：点人交谈、点物搜证，不显示黄色光点
 ## - 悬停显示名称与提示（tooltip）
 ## - 右上更漏 HUD，左下功能牌（视线网络），右下条件性的"前往下一幕"
-## 交谈时仍切到 bg actX + 人物立绘（各幕 act*.rpy 原流程不变）
+## 交谈沿用宴会视频底层，人物从原位置向前。
 
 image bg crowd = "images/backgrounds/crowd.jpg"
 
@@ -13,9 +13,8 @@ image bg crowd = "images/backgrounds/crowd.jpg"
 
 screen act1_scene():
     ## 第一幕 · 听乐（暖光）
-    default tt = GetTooltip()
+    $ tt = GetTooltip()
 
-    add "images/backgrounds/crowd.jpg"
     add Solid("#3a1c0830")
 
     use crowd_hotspots_act1
@@ -29,9 +28,8 @@ screen act1_scene():
 
 screen act2_scene():
     ## 第二幕 · 观舞（鼓声暖红）
-    default tt = GetTooltip()
+    $ tt = GetTooltip()
 
-    add "images/backgrounds/crowd.jpg"
     add Solid("#5a140838")
 
     use crowd_hotspots_act2
@@ -45,9 +43,8 @@ screen act2_scene():
 
 screen act3_scene():
     ## 第三幕 · 暂歇（夜色转沉）
-    default tt = GetTooltip()
+    $ tt = GetTooltip()
 
-    add "images/backgrounds/crowd.jpg"
     add Solid("#121a2e40")
 
     use crowd_hotspots_act3
@@ -61,9 +58,8 @@ screen act3_scene():
 
 screen act4_scene():
     ## 第四幕 · 清吹（箫笛幽静，青灰调）
-    default tt = GetTooltip()
+    $ tt = GetTooltip()
 
-    add "images/backgrounds/crowd.jpg"
     add Solid("#18243848")
 
     use crowd_hotspots_act4
@@ -96,13 +92,15 @@ transform hud_urgent_pulse:
 
 ## 通用墨点按钮（带呼吸动画）
 screen dot(x, y, tip, jump_to, size=1.0):
-    imagebutton:
-        idle Transform("images/ui/dot_idle.png", zoom=size)
-        hover Transform("images/ui/dot_hover.png", zoom=size)
-        at dot_pulse
+    button:
+        background None
+        hover_background None
+        padding (0, 0)
+        xysize ((88 if "交谈" in tip or "询问" in tip else 48), (120 if "交谈" in tip or "询问" in tip else 44))
         xpos x ypos y xanchor 0.5 yanchor 0.5
         action Jump(jump_to)
         tooltip tip
+
 
 screen crowd_hotspots_act1():
     ## —— 人物 ——

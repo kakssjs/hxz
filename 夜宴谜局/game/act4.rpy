@@ -60,7 +60,9 @@ label act4_obj_deming_gone:
 
 ## ---------------- 人物 ----------------
 label act4_zhuxian:
-    show zhu at right
+    show zhu at guest_forward(0.665, 0.76)
+    pause 0.65
+    call introduce_guest("zhu")
     menu:
         "朱铣（清吹席上）"
 
@@ -90,7 +92,9 @@ label act4_zhuxian:
     jump act4_hub
 
 label act4_hanxizai:
-    show han at right
+    show han at guest_forward(0.265, 0.7)
+    pause 0.65
+    call introduce_guest("han")
     $ spend_time(1)
     han_c "（执杯，半阖眼）顾画师，你说这满堂宾客——曲终人散之后，谁还记得谁？"
     a "他这话是说给你听的。他知道你是谁、来做什么——他没拦，反倒给你递了台阶。"
@@ -99,7 +103,9 @@ label act4_hanxizai:
     jump act4_hub
 
 label act4_shuya:
-    show shuya at right
+    show shuya at guest_forward(0.345, 0.47)
+    pause 0.65
+    call introduce_guest("shuya")
     $ spend_time(1)
     shuya_c "顾画师还未回席？散宴将至，请自重。"
     a "他在巡场。屏风后头的动静瞒不过他——除非第三幕你跟他混熟过。"
@@ -107,7 +113,9 @@ label act4_shuya:
     jump act4_hub
 
 label act4_lijiaming:
-    show lijiaming at right
+    show lijiaming at guest_forward(0.462, 0.48)
+    pause 0.65
+    call introduce_guest("lijiaming")
     $ spend_time(1)
     lijm_c "清吹的气口长，一句能藏三句话。顾画师耳朵若好使——往屏风那边多站站。"
     a "他这是明示你屏后偷听的窍门。这满席的人，个个都像知道你要听什么。"
@@ -115,7 +123,9 @@ label act4_lijiaming:
     jump act4_hub
 
 label act4_wangwushan:
-    show wangwushan at right
+    show wangwushan at guest_forward(0.7, 0.8)
+    pause 0.65
+    call introduce_guest("wangwushan")
     $ spend_time(1)
     wws_c "舞罢了，只听箫。箫声起时，这席上再没人看我们。"
     a "她退到了灯影外。这一幕，她帮不上你，你也别难为她。"
@@ -123,7 +133,9 @@ label act4_wangwushan:
     jump act4_hub
 
 label act4_liji:
-    show liji at right
+    show liji at guest_forward(0.115, 0.75)
+    pause 0.65
+    call introduce_guest("liji")
     $ spend_time(1)
     liji_c "琵琶收了，换箫笛。画师若要听什么——听那停顿处。"
     a "连李姬都在暗示你换气间隙。这满堂的人，好像都盼着你听见点什么。"

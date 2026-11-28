@@ -1,8 +1,8 @@
 ## 角色定义：图片路径对应 素材对照表.md 中已核对的人物素材
-image bg act1 = "images/backgrounds/act1_main.jpg"
-image bg act2 = "images/backgrounds/act2_main.jpg"
-image bg act3 = "images/backgrounds/act3_main.jpg"
-image bg act4 = "images/backgrounds/act4_main.jpg"
+image bg act1 = "banquet_movie"
+image bg act2 = "banquet_movie"
+image bg act3 = "banquet_movie"
+image bg act4 = "banquet_movie"
 image bg exposed = "images/backgrounds/exposed.jpg"
 
 image gu = "images/characters/guhongzhong.png"

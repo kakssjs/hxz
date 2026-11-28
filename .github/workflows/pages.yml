@@ -6,6 +6,7 @@ on:
     paths:
       - "夜宴谜局/**"
       - ".github/workflows/pages.yml"
+      - ".github/web_index_patch.py"
   workflow_dispatch:
 
 permissions:
@@ -42,10 +43,9 @@ jobs:
         run: |
           python3 .github/web_index_patch.py "renpy-${RENPY_VERSION}-sdk/web" "yeyan_game"
 
-      - name: 脚本检查（lint，仅输出报告，不阻断构建）
-        continue-on-error: true
+      - name: 脚本检查（出错时阻断发布）
         run: |
-          "./renpy-${RENPY_VERSION}-sdk/renpy.sh" yeyan_game lint 2>&1 | tail -n 80
+          "./renpy-${RENPY_VERSION}-sdk/renpy.sh" yeyan_game lint --error-code
 
       - name: 构建网页版
         working-directory: renpy-${{ env.RENPY_VERSION }}-sdk
