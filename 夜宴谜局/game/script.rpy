@@ -1,18 +1,15 @@
 ## 游戏主入口
-## 衔接顺序：入画动画 -> 主菜单 -> 开场 -> 第一幕 -> 第二幕 -> 第三幕 -> （第四幕待第四/五幕台词定稿后再接）
-
-## 启动时播放一次：原画渐变为宴会厅的"入画"动画（点击可跳过）
-label splashscreen:
-    scene black with dissolve
-    pause 0.4
-    show entry_movie with Dissolve(0.8)
-    pause 14.5
-    hide entry_movie with Dissolve(0.8)
-    return
+## 衔接顺序：主菜单（启动即显示）-> 点「开始夜宴」-> 入画动画（点击可跳过）-> 开场 -> 第一幕 -> 第二幕 -> 第三幕 -> （第四幕待第四/五幕台词定稿后再接）
+## 注意：不定义 splashscreen——启动直接进主菜单，避免开机先看 15 秒视频无法操作。
 
 label start:
     scene black
     with dissolve
+    show entry_movie with Dissolve(0.8)
+    show screen entry_hint
+    pause 14.5
+    hide screen entry_hint
+    hide entry_movie with Dissolve(0.8)
     narrator_c "你是顾画师，画院待诏。今夜奉命暗访韩府夜宴，一边作画，一边替朝廷辨认席间的暗探。"
     narrator_c "随行的只有阿簪——她不是席上的人，只负责在你耳边提个醒。"
     jump act1_start

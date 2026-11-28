@@ -55,6 +55,27 @@ init python:
         return Text(t, size=32, color="#31281d", text_align=0.5,
                     outlines=[(1, "#f5ecd8aa", 0, 0)])
 
+## 入画动画期间的跳过提示（呼吸闪烁，避免玩家以为只是"一个视频"）
+screen entry_hint():
+    zorder 100
+
+    text "点击任意位置跳过" at entry_hint_pulse:
+        style "entry_hint_text"
+
+transform entry_hint_pulse:
+    alpha 0.35
+    block:
+        ease 1.2 alpha 0.9
+        ease 1.2 alpha 0.35
+        repeat
+
+style entry_hint_text:
+    size 18
+    color "#e2d3ac"
+    xalign 0.975
+    yalign 0.955
+    outlines [(2, "#000000cc", 1, 1)]
+
 ## 播放一段角色特写（黑场过渡 → 全屏视频 → 人名条 → 点击或到时退出）
 label show_clip(clip_img, who, sub="", zoomv=1.0, yal=0.5, dur=4.5):
     window hide
