@@ -219,10 +219,10 @@ screen act_hud(act_title):
                 text "更漏 · [ke_left] 刻":
                     style "hud_time"
 
-    ## 左上角：回主菜单 / 退出游戏（探索时随时可离开）
+    ## 右上角更漏牌下方：回主菜单 / 退出游戏（探索时随时可离开）
     hbox:
         style_prefix "hud_sys"
-        xpos 0.015 ypos 0.03 xanchor 0.0
+        xpos 0.985 ypos 0.16 xanchor 1.0
 
         textbutton "☰ 主菜单" action MainMenu()
         textbutton "✕ 退出" action Quit(confirm=False)
@@ -274,7 +274,7 @@ style hud_nav_text:
     idle_color "#d8c9a8"
     hover_color "#f6e7bd"
 
-## 左上角系统按钮（主菜单/退出）：小巧低调，不遮挡画面
+## 右上角系统按钮（主菜单/退出，位于更漏牌下方）：小巧低调，不遮挡画面
 style hud_sys_button is button
 style hud_sys_button_text is button_text
 
