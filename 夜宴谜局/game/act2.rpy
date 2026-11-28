@@ -10,6 +10,7 @@ label act2_start:
     show azan at truecenter
     a "鼓声一响，人就容易乱。狂欢是狂欢，罪状是罪状。别被热闹带着走，盯住那些不凑热闹的人。"
     hide azan
+    call show_clip_once("clip_wuwu", "王屋山", "六幺舞", flagname="clip_act2_wuwu")
     jump act2_hub
 
 label act2_hub:
@@ -32,7 +33,7 @@ label act2_hub:
         jump act2_exposed
 
     menu:
-        "【第二幕·观舞】剩余 [ke_left] 刻 —— 选择要做的事"
+        "【第二幕　观舞】剩余 [ke_left] 刻 —— 选择要做的事"
 
         "搜证：红漆羯鼓与鼓槌（韩熙载擂鼓）" if not flag("act2_seen_jiegu"):
             $ spend_time(1)
@@ -96,6 +97,7 @@ label act2_hub:
 
 ## ---------------- 德明和尚 ----------------
 label act2_deming:
+    call show_clip_once("clip_deming2", "德明和尚", "方外客", flagname="clip_act2_deming")
     show deming at right
     if elapsed() <= 7:
         menu:
@@ -183,6 +185,7 @@ label act2_zhuxian:
 
 ## ---------------- 韩熙载 ----------------
 label act2_hanxizai:
+    call show_clip_once("clip_han_tall", "韩熙载", "击鼓自污", zoomv=0.5, yal=0.46, flagname="clip_act2_han")
     show han at right
     menu:
         "如何与韩熙载交谈？"

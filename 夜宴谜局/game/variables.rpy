@@ -29,7 +29,7 @@ init python:
         if key not in store.clues:
             store.clues.add(key)
             store.clue_order.append(label)
-            renpy.notify("解锁线索：" + label)
+            renpy.show_screen("clue_popup", label_text=label, img=gallery_card_image(key))
 
     def has_clue(key):
         return key in store.clues

@@ -303,37 +303,38 @@ screen navigation():
 
         if main_menu:
 
-            textbutton _("Start") action Start()
+            textbutton _("开始夜宴") action Start()
 
         else:
 
-            textbutton _("History") action ShowMenu("history")
+            textbutton _("历史") action ShowMenu("history")
 
-            textbutton _("Save") action ShowMenu("save")
+            textbutton _("保存") action ShowMenu("save")
 
-        textbutton _("Load") action ShowMenu("load")
+        textbutton _("读取") action ShowMenu("load")
 
-        textbutton _("Preferences") action ShowMenu("preferences")
+        textbutton _("线索图鉴") action ShowMenu("clue_gallery")
+
+        textbutton _("设置") action ShowMenu("preferences")
 
         if _in_replay:
 
-            textbutton _("End Replay") action EndReplay(confirm=True)
+            textbutton _("结束回放") action EndReplay(confirm=True)
 
         elif not main_menu:
 
-            textbutton _("Main Menu") action MainMenu()
+            textbutton _("回主菜单") action MainMenu()
 
-        textbutton _("About") action ShowMenu("about")
+        textbutton _("关于") action ShowMenu("about")
 
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
             ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Help") action ShowMenu("help")
+            textbutton _("帮助") action ShowMenu("help")
 
         if renpy.variant("pc"):
 
-            ## The quit button is banned on iOS and unnecessary on Android and Web.
-            textbutton _("Quit") action Quit(confirm=not main_menu)
+            textbutton _("退出") action Quit(confirm=not main_menu)
 
 
 style navigation_button is gui_button
@@ -342,14 +343,23 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
+    background None
+    hover_background Solid("#0d0f13b8")
+    left_padding 14
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    size 27
+    idle_color "#c9bc9c"
+    hover_color "#f2e4bb"
+    selected_color "#e8d5a0"
+    insensitive_color "#5d56457f"
+    outlines [(1, "#000000aa", 0, 1)]
 
 
 ## Main Menu screen ############################################################
 ##
-## Used to display the main menu when Ren'Py starts.
+## 夜宴谜局主菜单：循环宴会全景视频为底，左侧水墨信息栏 + 竖排标题 + 朱印
 ##
 ## http://www.renpy.org/doc/html/screen_special.html#main-menu
 
@@ -360,24 +370,62 @@ screen main_menu():
 
     style_prefix "main_menu"
 
-    add gui.main_menu_background
+    ## 循环宴会全景视频（menu_bg.webm），静止时回退到定格帧
+    add "mm_movie"
 
-    ## This empty frame darkens the main menu.
-    frame:
-        pass
+    ## 左侧纵向渐暗 + 底部横向渐暗，保证文字可读
+    add "gui/mm_scrim.png"
+    add "gui/mm_bottom.png"
 
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
-    use navigation
+    ## 左上：竖排标题 + 朱印 + 副题（固定坐标，避免与按钮挤压重叠）
+    vbox:
+        xalign 0.075
+        ypos 26
+        spacing 16
 
-    if gui.show_name:
+        text "夜宴谜局":
+            style "mm_title"
 
-        vbox:
-            text "[config.name!t]":
-                style "main_menu_title"
+        hbox:
+            spacing 12
+            yalign 1.0
 
-            text _("Ren'Py 7+ Edition"):
-                style "main_menu_version"
+            frame:
+                style "mm_seal"
+                text "夜宴\n谜局":
+                    style "mm_seal_text"
+
+            text "入席观宴\n暗中搜证":
+                style "mm_motto"
+
+        text "改编自五代顾闳中《韩熙载夜宴图》":
+            style "mm_subtitle"
+
+    ## 左下：菜单按钮
+    use mm_nav
+
+    ## 右下角说明
+    text "互动搜证推理　人物台词均为原创　玩法节奏参考见「关于」页":
+        style "mm_footer"
+
+
+screen mm_nav():
+
+    vbox:
+        style_prefix "mm"
+
+        xalign 0.075
+        ypos 404
+        spacing 9
+
+        textbutton _("开始夜宴") action Start()
+        textbutton _("读取画卷") action ShowMenu("load")
+        textbutton _("线索图鉴") action ShowMenu("clue_gallery")
+        textbutton _("设置") action ShowMenu("preferences")
+        textbutton _("关于") action ShowMenu("about")
+
+        if renpy.variant("pc"):
+            textbutton _("退出") action Quit(confirm=False)
 
 
 style main_menu_frame is empty
@@ -386,11 +434,59 @@ style main_menu_text is gui_text
 style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
+## 主菜单标题：竖排
+style mm_title:
+    font "fonts/SourceHanSansLite.ttf"
+    size 54
+    color "#ecdfc0"
+    vertical True
+    kerning 6
+    line_spacing -4
+    outlines [(2, "#100c06cc", 1, 1), (6, "#100c0655", 3, 3)]
+
+## 朱印
+style mm_seal:
+    background Solid("#9e2b25")
+    padding (10, 10, 10, 10)
+    yalign 0.5
+
+style mm_seal_text:
+    size 22
+    color "#f5efe0"
+    line_spacing 4
+    text_align 0.5
+
+style mm_motto:
+    size 19
+    color "#c9bc9c"
+    line_spacing 8
+    yalign 0.5
+    outlines [(1, "#000000aa", 0, 1)]
+
+style mm_subtitle:
+    size 18
+    color "#b0a381"
+    outlines [(1, "#000000aa", 0, 1)]
+
+style mm_footer:
+    size 15
+    color "#9c9276"
+    xalign 0.98
+    yalign 1.0
+    yoffset -12
+    text_align 1.0
+    outlines [(1, "#000000aa", 0, 1)]
+
+style mm_button is navigation_button
+style mm_button_text is navigation_button_text
+
+style mm_button:
+    xminimum 300
+    ypadding 7
+
 style main_menu_frame:
     xsize 280
     yfill True
-
-    background "gui/overlay/main_menu.png"
 
 style main_menu_vbox:
     xalign 1.0
@@ -550,57 +646,25 @@ screen about():
     ## This use statement includes the game_menu screen inside this one. The
     ## vbox child is then included inside the viewport inside the game_menu
     ## screen.
-    use game_menu(_("About"), scroll="viewport"):
+    use game_menu(_("关于"), scroll="viewport"):
 
         style_prefix "about"
 
         vbox:
 
-            label "[config.name!t]"
-            text _("[config.version!t]\n")
+            label "夜宴谜局"
+            text _("改编自五代南唐顾闳中《韩熙载夜宴图》的互动搜证推理游戏。\n你扮演奉命暗中观察的宫廷画师“顾画师”，在夜宴上一边作画、一边搜证，\n找出藏在宾客之中向外递消息的暗探。\n")
 
-            hbox:
-                spacing 15
-                text _("Updated Character Art") style "about_small"
-                text _("Deji")
+            label "玩法"
+            text _("点触搜证 + 对话推理 + 限时潜行。每幕 12 刻（更漏计时），闲聊 1 刻、赠花试探 1+2 刻、诘问 3 刻。\n露相即本幕结束，已得线索保留，可重入。当前版本包含第一至三幕，第四、五幕正在创作中。\n")
 
-            hbox:
-                spacing 15
-                text _("Original Character Art") style "about_small"
-                text _("Derik")
+            label "制作"
+            text _("剧本与机制设计：本项目原创（前三幕交互剧本见项目文档）\n美术：项目组夜宴场景与人物渲染素材\n音乐/环境音：项目组渲染素材自带氛围声\n引擎：[renpy.version_only]\n")
 
-            null height 15
-
-            hbox:
-                spacing 15
-                text _("Updated Background Art") style "about_small"
-                text _("Mugenjohncel")
-
-            hbox:
-                spacing 15
-                text _("Original Background Art") style "about_small"
-                text _("DaFool")
+            label "致谢与声明"
+            text _("《韩熙载夜宴图》为古代画作，处于公共领域。\n玩法节奏参考《火影忍者》手游“赤夜前夕”关卡——仅借鉴机制与节奏设计，\n不使用其人物、文本、美术与音频素材，本作与其无关联。\n字体：思源黑体（Source Han Sans，SIL OFL 授权）。")
 
             null height 15
-
-            hbox:
-                spacing 15
-                text _("Music By") style "about_small"
-                text _("Alessio")
-
-            null height 15
-
-            hbox:
-                spacing 15
-                text _("Update Written By") style "about_small"
-                text _("Lore")
-
-            hbox:
-                spacing 15
-                text _("Originally Written By ") style "about_small"
-                text _("mikey (ATP Projects)")
-
-
             text _("\nMade with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only]")
             null height 15
             text _("[renpy.license!t]") size 20
@@ -793,33 +857,6 @@ screen preferences():
 
                 ## Additional vboxes of type "radio_pref" or "check_pref" can be
                 ## added here, to add additional creator-defined preferences.
-
-#begin language_picker
-
-                vbox:
-                    style_prefix "radio"
-                    label _("Language")
-
-                    textbutton "English" text_font "DejaVuSans.ttf" action Language(None)
-                    textbutton "Česky" text_font "DejaVuSans.ttf" action Language("czech")
-                    textbutton "Dansk" text_font "DejaVuSans.ttf" action Language("danish")
-                    textbutton "Français" text_font "DejaVuSans.ttf" action Language("french")
-                    textbutton "Italiano" text_font "DejaVuSans.ttf" action Language("italian")
-                    textbutton "Bahasa Melayu" text_font "DejaVuSans.ttf" action Language("malay")
-                    textbutton "Русский" text_font "DejaVuSans.ttf" action Language("russian")
-
-                vbox:
-                    style_prefix "radio"
-                    label _(" ")
-
-                    textbutton "Español" text_font "DejaVuSans.ttf" action Language("spanish")
-                    textbutton "Українська" text_font "DejaVuSans.ttf" action Language("ukrainian")
-                    textbutton "日本語" text_font "SourceHanSansLite.ttf" action Language("japanese")
-                    textbutton "한국어" text_font "SourceHanSansLite.ttf" action Language("korean")
-                    textbutton "简体中文" text_font "SourceHanSansLite.ttf" action Language("schinese")
-                    textbutton "繁體中文" text_font "SourceHanSansLite.ttf" action Language("tchinese")
-
-#end language_picker
 
             null height (4 * gui.pref_spacing)
 

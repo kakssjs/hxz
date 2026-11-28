@@ -1,5 +1,5 @@
 ## 第三幕【暂歇】——权威文本来自 前三幕对话(1).docx
-## 本幕的核心产出是【第三证·袖中密笺】
+## 本幕的核心产出是【第三证：袖中密笺】
 
 label act3_start:
     $ store.ke_left = 12
@@ -25,7 +25,7 @@ label act3_hub:
     $ zx_window_end3 = 5 if zx_wary else 8
 
     menu:
-        "【第三幕·暂歇】剩余 [ke_left] 刻 —— 选择要做的事"
+        "【第三幕　暂歇】剩余 [ke_left] 刻 —— 选择要做的事"
 
         "搜证：金花帷帐大床（内寝区）":
             $ store.chuangta_click_count[3] = store.chuangta_click_count[3] + 1
@@ -129,8 +129,9 @@ label act3_zhuxian:
             narrator_c "你借菊开屏风靠近，在朱铣起身敬茶的间隙，抽取袖中密笺。"
             if flag("shuya_mixed_familiar"):
                 a "舒雅去拦住了其他外客，拾取动作的露相判定降低一档。"
-            $ learn_clue("miji_dizheng", "第三证·藏匿：袖中密笺")
+            $ learn_clue("miji_dizheng", "第三证　藏匿：袖中密笺")
             narrator_c "笺文：‘今夜情形，需尽快入奏。韩府客杂，有北音。’"
+            call show_clip_once("clip_zhuxian", "朱铣", "袖中藏笺", flagname="clip_act3_zhuxian")
 
         "赠花+试探" if store.has_flower:
             $ spend_time(3)
@@ -192,6 +193,7 @@ label act3_shinv:
 
 ## ---------------- 韩熙载 ----------------
 label act3_hanxizai:
+    call show_clip_once("clip_han_sit", "韩熙载", "半刻安生", flagname="clip_act3_han")
     show han at right
     $ spend_time(1)
     han_c "（半靠在榻上，眼神迷离）哎呀，顾画师，这舞一停，人就像散了架。人生啊，不就是图个这半刻的安生吗？"

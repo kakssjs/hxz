@@ -15,7 +15,7 @@ label act1_hub:
     if store.exposed_this_act:
         jump act1_exposed
     menu:
-        "【第一幕·听乐】剩余 [ke_left] 刻 —— 选择要做的事"
+        "【第一幕　听乐】剩余 [ke_left] 刻 —— 选择要做的事"
 
         "搜证：坐榻（罗汉床）" if not flag("seen_zuota"):
             $ spend_time(1)
@@ -36,6 +36,7 @@ label act1_hub:
             $ spend_time(1)
             $ set_flag("seen_pipa")
             a "曲颈琵琶，自西域传入，竖抱拨弦。这满屋子人，其实都在看这把琴。"
+            call show_clip_once("clip_liji", "李姬", "曲颈琵琶", flagname="clip_act1_pipa")
             $ learn_clue("qujing_pipa", "曲颈琵琶")
             jump act1_hub
 
@@ -124,6 +125,7 @@ label act1_hub:
 
 ## ---------------- 郎粲 ----------------
 label act1_langcan:
+    call show_clip_once("clip_langcan", "郎粲", "新科状元", flagname="clip_act1_langcan")
     show lang at right
     menu:
         "如何与郎粲交谈？"
@@ -133,7 +135,7 @@ label act1_langcan:
             if flag("seen_zuota"):
                 lang_c "新科状元登第，人人道我前程似锦！顾兄也是来听曲的？你看这榻上，视野最好，韩公特意邀我同坐。"
                 a "他话锋全在自己功名上，一个字没问韩公近期见了谁。这种满脑子只有自己的，多半不是密探。"
-                $ learn_clue("hongxingyu_langcan", "红鲱鱼初筛·郎粲")
+                $ learn_clue("hongxingyu_langcan", "红鲱鱼初筛：郎粲")
             else:
                 lang_c "顾兄也来听曲？李姬这琵琶弹得好。"
                 a "他连自己坐主榻都不提。你先去看看座次，再来探他，能听出不一样的话。"
@@ -215,7 +217,7 @@ label act1_chenzhiyong:
             $ spend_time(1)
             chen_c "座次衣冠自有礼制，乐起当肃容。你看那榻上两人，便是贵客。外客列席，不可越次。"
             a "这人把规矩看得比命大。掌礼仪的，没密奏渠道，不用在他身上费时辰。"
-            $ learn_clue("hongxingyu_chenzhiyong", "红鲱鱼初筛·陈致雍")
+            $ learn_clue("hongxingyu_chenzhiyong", "红鲱鱼初筛：陈致雍")
             $ set_flag("talked_chen")
 
         "赠花+试探" if store.has_flower:
@@ -232,6 +234,7 @@ label act1_chenzhiyong:
 
 ## ---------------- 李家明 ----------------
 label act1_lijiaming:
+    call show_clip_once("clip_lijiaming", "李家明", "教坊副使", flagname="clip_act1_lijiaming")
     show lijiaming at right
     menu:
         "如何与李家明交谈？"
@@ -317,6 +320,7 @@ label act1_shuya:
 
 ## ---------------- 韩熙载 ----------------
 label act1_hanxizai:
+    call show_clip_once("clip_han_rise", "韩熙载", "夜宴主人", flagname="clip_act1_han")
     show han at right
     menu:
         "如何与韩熙载交谈？"
