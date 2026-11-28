@@ -59,15 +59,47 @@ screen act3_scene():
     use scene_tooltip(tt)
 
 
+screen act4_scene():
+    ## 第四幕 · 清吹（箫笛幽静，青灰调）
+    default tt = GetTooltip()
+
+    add "images/backgrounds/crowd.jpg"
+    add Solid("#18243848")
+
+    use crowd_hotspots_act4
+    use act_hud("第四幕 · 清吹")
+
+    if store.ke_left <= 2 or has_clue("pinghou_zhiyu"):
+        textbutton "前往散宴 →" action Jump("act5_start") style "hud_nav" xpos 0.97 ypos 0.92 xanchor 1.0
+
+    use scene_tooltip(tt)
+
+
+## 墨点呼吸：让场景"活"起来
+transform dot_pulse:
+    block:
+        ease 1.3 alpha 0.7
+        ease 1.3 alpha 1.0
+        repeat
+
+## 更漏告急时的红光脉冲
+transform hud_urgent_pulse:
+    block:
+        ease 0.9 alpha 0.55
+        ease 0.9 alpha 1.0
+        repeat
+
+
 ################################################################################
 ## 热区（坐标基于 crowd.jpg 1280x720 中的人物/陈设位置）
 ################################################################################
 
-## 通用墨点按钮
+## 通用墨点按钮（带呼吸动画）
 screen dot(x, y, tip, jump_to, size=1.0):
     imagebutton:
         idle Transform("images/ui/dot_idle.png", zoom=size)
         hover Transform("images/ui/dot_hover.png", zoom=size)
+        at dot_pulse
         xpos x ypos y xanchor 0.5 yanchor 0.5
         action Jump(jump_to)
         tooltip tip
@@ -151,6 +183,23 @@ screen crowd_hotspots_act3():
     use dot(0.40, 0.78, "竹编圆墩｜查看 · 1 刻（勿连看）", "act3_obj_yuandun", size=0.9)
 
 
+screen crowd_hotspots_act4():
+    ## —— 人物 ——
+    use dot(0.665, 0.545, "朱铣｜点击交谈/观察", "act4_zhuxian")
+    use dot(0.265, 0.47, "韩熙载｜点击交谈", "act4_hanxizai")
+    use dot(0.345, 0.27, "舒雅｜点击交谈", "act4_shuya")
+    use dot(0.462, 0.295, "李家明｜点击交谈", "act4_lijiaming")
+    use dot(0.70, 0.585, "王屋山｜点击交谈", "act4_wangwushan")
+    use dot(0.115, 0.58, "李姬｜点击交谈", "act4_liji")
+    use dot(0.555, 0.275, "德明已去｜空位", "act4_obj_deming_gone", size=0.8)
+
+    ## —— 物件 ——
+    if not flag("act4_seen_yuebu"):
+        use dot(0.50, 0.70, "笛与筹策（乐部）｜观察气口 · 1 刻", "act4_obj_yuebu", size=0.9)
+    ## 屏风：可反复进入屏后（第 3 次起有巡场露相风险，舒雅混熟可挡）
+    use dot(0.14, 0.35, "彩绘山水屏风｜屏后偷听 · 1 刻", "act4_obj_pinghou", size=0.9)
+
+
 ################################################################################
 ## HUD 与提示
 ################################################################################
@@ -166,8 +215,17 @@ screen act_hud(act_title):
             text act_title:
                 style "hud_act"
 
-            text "更漏 · [ke_left] 刻":
-                style "hud_time"
+            if store.ke_left <= 3:
+                text "更漏 · [ke_left] 刻" at hud_urgent_pulse style "hud_time_urgent"
+            else:
+                text "更漏 · [ke_left] 刻":
+                    style "hud_time"
+
+
+style hud_time_urgent:
+    size 24
+    color "#e0524a"
+    outlines [(1, "#000000aa", 0, 1)]
 
 screen nav_plaque(x, y, caption, jump_to):
     textbutton caption action Jump(jump_to) style "hud_nav" xpos x ypos y xanchor 0.0 yanchor 0.5

@@ -60,6 +60,11 @@ define gallery_items = [
     ("第三幕　暂歇", "miji_dizheng",         "第三证　袖中密笺",  "__miji__"),
     ("第三幕　暂歇", "lixi_youji",           "离席有记",           "images/cards/lijiaming.jpg"),
     ("第三幕　暂歇", "shuya_danren",         "舒雅挡人",           "images/cards/shuya.jpg"),
+
+    ("第四幕　清吹", "sheng_yu_chouche",     "笙与筹策",           None),
+    ("第四幕　清吹", "pinghou_zhiyu",        "屏后之语",           None),
+    ("第四幕　清吹", "zhuxian_xinxu",        "朱铣心虚",           "images/cards/zhuxian.jpg"),
+    ("第四幕　清吹", "han_gong_si_zhi",      "韩公似知",           "images/cards/hanxizai.jpg"),
 ]
 
 define gallery_total = len(gallery_items)
@@ -181,6 +186,39 @@ screen clue_gallery():
                             else:
                                 text "未录得":
                                     style "gallery_locked_name"
+
+            label "结局收集"
+
+            grid 3 1:
+                xfill True
+                spacing 14
+
+                for k, name, desc in [("zhiji", "画中知己", "物证话证俱全，全程未露相。\n韩熙载亲送出府——一夜心照不宣。"), ("tuoshen", "带图而归", "证据不全，靠机变混出府门。\n交得了差，定不了案。"), ("bailu", "夜宴之囚", "露相太多或两手空空。\n强制失败——从头再来。")]:
+                    $ got_end = persistent.endings_seen.get(k, False)
+                    vbox:
+                        spacing 6
+
+                        fixed:
+                            xysize (250, 120)
+
+                            if got_end:
+                                frame:
+                                    style "gallery_ink_card"
+                                    text desc:
+                                        style "gallery_ink_text"
+
+                            else:
+                                frame:
+                                    style "gallery_locked_card"
+                                    text "？":
+                                        style "gallery_locked_text"
+
+                        if got_end:
+                            text name:
+                                style "gallery_name"
+                        else:
+                            text "未达成":
+                                style "gallery_locked_name"
 
 style gallery_label is gui_label
 style gallery_label_text is gui_label_text

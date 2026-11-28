@@ -16,6 +16,7 @@ init python:
         store.act1_elapsed = 0
         store.act2_elapsed = 0
         store.act3_elapsed = 0
+        store.pinghou_visits = 0
         new_game_state()
 
 init python:
