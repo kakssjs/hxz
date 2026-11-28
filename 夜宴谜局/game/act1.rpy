@@ -205,6 +205,15 @@ label act1_chenzhiyong:
             chen_c "荒唐！夜宴乃雅集，岂容外臣私相传递？若有此事，礼法难容！顾画师莫要听信小人流言。"
             a "他真生气了。看他这反应，不像是装的。"
 
+        "诘问（高危）":
+            $ spend_time(3)
+            gh "太常寺近来可收过北边的文书？"
+            chen_c "（拂袖）太常掌礼乐郊庙，不掌边报！顾画师连这个也要问礼官，是无礼了！"
+            a "他火了，满席的人都听见他教训你。"
+            $ mark_exposed("诘问陈致雍，被他当众教训引侧目")
+            hide chen
+            jump act1_exposed
+
         "（离开，回到场景）":
             pass
     hide chen
@@ -283,6 +292,12 @@ label act1_wangwushan:
             narrator_c "（王屋山摇摇头，不接花，也不答话，只低头摆弄衣角。）"
             a "逼不出来的。她只认鼓，不认人。"
 
+        "询问舞技":
+            $ spend_time(1)
+            wws_c "六幺要曲终方成一舞。奴家自小只练这一支。"
+            a "她答起舞来话倒是多了两句——聊舞不聊人，这是她唯一肯开的口。"
+            $ set_flag("talked_wws_dance")
+
         "（离开，回到场景）":
             pass
     hide wangwushan
@@ -293,12 +308,31 @@ label act1_shuya:
     show shuya at guest_forward(0.36, 0.56)
     pause 0.65
     call introduce_guest("shuya")
+    menu:
+        "如何与舒雅交谈？"
+
+        "闲聊（护主挡客）" if not flag("seen_chuangta"):
+            $ spend_time(1)
+            shuya_c "顾画师，主人今夜宴饮，只谈风月。旁的不必多问。"
+            a "他护主心切，防着外客。别在他面前乱走动。"
+
+        "赠花+试探" if store.has_flower and not flag("seen_chuangta"):
+            $ spend_time(2)
+            $ store.gave_flower_set.add("shuya")
+            if "hanxizai" in store.gave_flower_set or has_clue("han_dangzhu"):
+                shuya_c "（接过花，看了你一眼）顾画师向主人敬花，又来赠我……你这个人，倒是周到。"
+                a "他收了花，语气松了半分。往后你有些小动作，他可能睁一只眼闭一只眼。"
+                $ set_flag("shuya_mixed_familiar")
+                $ learn_clue("shuya_danren", "舒雅挡人")
+            else:
+                shuya_c "（不接）门生不收外客的礼。顾画师的心意，替主人领了。"
+                a "花没收成。这人油盐不进，先去别处。"
+
+        "（离开，回到场景）":
+            pass
     if flag("seen_chuangta"):
         shuya_c "顾画师请自重，榻边非客位，内寝非外人可近。"
         a "他护主心切，防着外客。你方才看过床榻，他已经留意你了。"
-    else:
-        shuya_c "顾画师，主人今夜宴饮，只谈风月。旁的不必多问。"
-        a "他护主心切，防着外客。别在他面前乱走动。"
     $ spend_time(1)
     hide shuya
     jump act1_hub
@@ -342,4 +376,9 @@ label act1_exposed:
 
 label act1_timeup:
     a "更漏将尽，这一幕的听乐到此为止。你保留了已有的线索，宴席即将转入观舞。"
-    jump act2_start
+    jump azan_bridge_1
+
+label azan_bridge_1:
+    $ clue_total = len(store.clue_order)
+    call azan_transition("act2_start", recap="[clue_total] 条线索在手，画也添了笔墨。听乐席上，众人皆看琵琶，唯有人看人——你记下的是谁的视线？", tease="鼓点要起了。韩公要亲自擂鼓，狂欢一开，人心最松。盯住那些不凑热闹的。")
+    return

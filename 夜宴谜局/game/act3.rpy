@@ -169,9 +169,31 @@ label act3_shuya:
 
 ## ---------------- 侍女 ----------------
 label act3_shinv:
-    $ spend_time(1)
-    narrator_c "（惊慌）画师要添茶吗？方才那位大人（指朱铣）也刚换了茶。"
-    a "她记住了朱铣换茶，也记住了你盯着她。别在她面前翻东西。"
+    menu:
+        "如何应对侍女？"
+
+        "询问（1 刻）":
+            $ spend_time(1)
+            narrator_c "（惊慌）画师要添茶吗？方才那位大人（指朱铣）也刚换了茶。"
+            a "她记住了朱铣换茶，也记住了你盯着她。别在她面前翻东西。"
+            $ set_flag("shinv_remembers")
+
+        "闲聊安抚（1 刻）":
+            $ spend_time(1)
+            narrator_c "你夸她茶点摆得齐整，她涨红了脸福了一福，退到屏风边去了。"
+            a "哄好了。至少这一幕里，她不会一直盯着你。"
+            if flag("act3_shinv_watching"):
+                $ store.chuangta_click_count[3] = max(0, store.chuangta_click_count[3] - 1)
+
+        "买通打探（3 刻，中危）":
+            $ spend_time(3)
+            narrator_c "（收了你塞的碎银，声音压得极低）奴婢只看见……那位朱大人今晚往榻边去了两回。"
+            a "又一条指向朱铣的旁证。但收买下人传出去，是要惹祸的。"
+            $ learn_clue("shinv_guan_cha", "侍女侧证")
+            $ set_flag("shinv_remembers")
+
+        "（离开，回到场景）":
+            pass
     jump act3_hub
 
 ## ---------------- 韩熙载 ----------------
@@ -179,9 +201,31 @@ label act3_hanxizai:
     show han at guest_forward(0.30, 0.52)
     pause 0.65
     call introduce_guest("han")
-    $ spend_time(1)
-    han_c "（半靠在榻上，眼神迷离）哎呀，顾画师，这舞一停，人就像散了架。人生啊，不就是图个这半刻的安生吗？"
-    a "他半醉半醒。这句‘半刻安生’，是真话。他累了。"
+    menu:
+        "如何与韩熙载交谈？"
+
+        "闲聊（1 刻）":
+            $ spend_time(1)
+            han_c "（半靠在榻上，眼神迷离）哎呀，顾画师，这舞一停，人就像散了架。人生啊，不就是图个这半刻的安生吗？"
+            a "他半醉半醒。这句‘半刻安生’，是真话。他累了。"
+
+        "问今夜见闻（2 刻）":
+            $ spend_time(2)
+            han_c "（眯眼看你）今夜的客人，个个都是旧面孔。旧面孔、旧曲子、旧酒——画师，画里若全是旧的，还有什么好画？"
+            a "他在暗示：席上没有生面孔。真要找‘外来的’，得盯旧人里的新动作。"
+            if has_clue("lijiaming_zhi_zhuxian") or flag("act3_lijiaming_told"):
+                $ learn_clue("han_gong_si_zhi", "韩公似知")
+
+        "试探北地之事（3 刻，高危）":
+            $ spend_time(3)
+            han_c "（笑意淡下去，声音也低）北地？顾画师，风月场里问边事，是扫兴。你手里那支笔，画歌舞，比画人心稳当。"
+            a "他点破了你心里的事，又替你把话头按了回去。再追问，就是撕破脸。"
+            $ mark_exposed("试探韩公北地之事，被他绵里藏针挡回并起疑")
+            hide han
+            jump act3_exposed
+
+        "（离开，回到场景）":
+            pass
     hide han
     jump act3_hub
 
@@ -190,15 +234,36 @@ label act3_women:
     show wangwushan at guest_forward(0.69, 0.76)
     pause 0.65
     call introduce_guest("wangwushan")
-    $ spend_time(1)
-    wws_c "舞罢了，只想歇息。"
+    menu:
+        "如何与王屋山/李姬交谈？"
+
+        "与王屋山闲聊（1 刻）":
+            $ spend_time(1)
+            wws_c "舞罢了，只想歇息。"
+            a "她真的累了。别在这时候难为她。"
+
+        "与李姬闲聊（1 刻）":
+            $ spend_time(1)
+            hide wangwushan
+            show liji at guest_forward(0.10, 0.62)
+            pause 0.65
+            call introduce_guest("liji")
+            liji_c "画师，可要听曲？"
+            a "她们都累了，这里是男人们的事。"
+            hide liji
+            show wangwushan at guest_forward(0.69, 0.76)
+
+        "问散席后去向（2 刻）":
+            $ spend_time(2)
+            wws_c "（摇头）散了便散了，奴家只知道曲终人散。"
+            if has_clue("liji_yanshen"):
+                narrator_c "（李姬在远处低头调弦，不敢看你。）"
+                a "李姬在躲你。她那一眼看到的，比你想象的更麻烦。"
+            a "问不出她们的去向。歌姬舞娘，从来只进不出这府门。"
+
+        "（离开，回到场景）":
+            pass
     hide wangwushan
-    show liji at guest_forward(0.10, 0.62)
-    pause 0.65
-    call introduce_guest("liji")
-    liji_c "画师，可要听曲？"
-    a "她们都累了，这里是男人们的事。"
-    hide liji
     jump act3_hub
 
 ## ---------------- 结算 ----------------
@@ -214,6 +279,15 @@ label act3_exposed:
 label act3_timeup:
     if has_clue("miji_dizheng"):
         a "暂歇将尽，你已拿到袖中密笺。这一幕的核心任务完成了。"
+        jump azan_bridge_3
     else:
         a "暂歇将尽，密笺的窗口已经错过。你保留了已有的线索，宴席即将转入清吹。"
-    jump act4_start
+        jump azan_bridge_3_missed
+
+label azan_bridge_3:
+    call azan_transition("act4_start", recap="密笺到手，三证有了最硬的一块。纸上‘有北音’三个字，够回家交差，也够把人钉死。", tease="清吹要起了。乐声幽处，屏风后会有人语。耳朵比眼睛管用，气口比曲子要紧。")
+    return
+
+label azan_bridge_3_missed:
+    call azan_transition("act4_start", recap="密笺没到手，这一趟少了一件硬证。别慌——席还没散，话还没断，事犹可为。", tease="清吹要起了。乐声幽处，屏风后会有人语。耳朵比眼睛管用，气口比曲子要紧。")
+    return

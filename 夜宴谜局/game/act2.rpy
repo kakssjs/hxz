@@ -229,14 +229,40 @@ label act2_shuya:
     show shuya at guest_forward(0.36, 0.56)
     pause 0.65
     call introduce_guest("shuya")
-    $ spend_time(1)
-    if flag("act2_watched_zhuxian"):
-        shuya_c "主人击鼓尽兴，各位请看舞步便是。画师看舞便好，席间人事，主人自有分寸。"
-        a "他在护主。你盯朱铣太久了，他察觉到了。但他没有声张。"
-        $ learn_clue("shuya_liuyi", "舒雅留意")
-    else:
-        shuya_c "主人击鼓尽兴，各位请看舞步便是，旁的不必多问。"
-        a "简单的挡客。别惹他。"
+    menu:
+        "如何与舒雅交谈？"
+
+        "闲聊":
+            $ spend_time(1)
+            if flag("act2_watched_zhuxian"):
+                shuya_c "主人击鼓尽兴，各位请看舞步便是。画师看舞便好，席间人事，主人自有分寸。"
+                a "他在护主。你盯朱铣太久了，他察觉到了。但他没有声张。"
+                $ learn_clue("shuya_liuyi", "舒雅留意")
+            else:
+                shuya_c "主人击鼓尽兴，各位请看舞步便是，旁的不必多问。"
+                a "简单的挡客。别惹他。"
+
+        "赠花+试探" if store.has_flower:
+            $ spend_time(2)
+            $ store.gave_flower_set.add("shuya_act2")
+            if flag("shuya_mixed_familiar"):
+                shuya_c "（接过花，难得笑了一下）又是顾画师。主人击鼓时，你最好离鼓架远些——替你提个醒。"
+                a "他收了花还提点你一句。这份人情算是结下了。"
+                $ learn_clue("shuya_danren", "舒雅挡人")
+            else:
+                shuya_c "（摆手不受）舞正酣，顾画师去看舞罢。"
+                a "花没送出去。第三幕再想跟他混熟也不迟。"
+
+        "诘问（高危）":
+            $ spend_time(3)
+            shuya_c "（拦在你身前）画师要看舞，请到席上看。鼓架前不是你该站的地方。"
+            a "他直接把你请回席了。再纠缠下去，要露相。"
+            $ mark_exposed("诘问舒雅，被其拦回席位")
+            hide shuya
+            jump act2_exposed
+
+        "（离开，回到场景）":
+            pass
     hide shuya
     jump act2_hub
 
@@ -259,6 +285,20 @@ label act2_lijiaming:
             a "他又在倒消息了。朱铣确实往榻边靠了，这条算是真的。"
             $ learn_clue("lijiaming_zhi_zhuxian", "李家明指认")
 
+        "问乐律（1 刻）":
+            $ spend_time(1)
+            lijm_c "羯鼓配六幺，鼓急则舞急。可顾画师你瞧，今夜的鼓点比往年急——韩公这是借鼓撒气呢。"
+            a "连他都听出韩公心里有事。鼓声里的事，比鼓声外还多。"
+            $ set_flag("act2_lijiaming_drums")
+            if has_clue("jiegu") or has_clue("ziwu_yujing"):
+                $ learn_clue("fanhua_huzheng", "反话互证")
+
+        "诘问（中危）":
+            $ spend_time(3)
+            lijm_c "（一收扇子）哎，顾画师这话没头没尾。我一个管乐班的，只管丝竹，不管人事。"
+            a "他不接茬了，还多了个心眼记下你。消息贩子的嘴，得哄不能逼。"
+            $ set_flag("lijiaming_on_guard")
+
         "（离开，回到场景）":
             pass
     hide lijiaming
@@ -276,4 +316,8 @@ label act2_exposed:
 
 label act2_timeup:
     a "鼓声渐歇，这一幕的观舞到此为止。你保留了已有的线索，宴席即将转入暂歇。"
-    jump act3_start
+    jump azan_bridge_2
+
+label azan_bridge_2:
+    call azan_transition("act3_start", recap="舞罢鼓歇，也有人借乱动了身子。你盯住的袖口、记住的离席，都到了收网的时候。", tease="宴至中段，人乏茶温。人一松，东西就容易离手——这一段最乱，也最藏得住事。")
+    return
