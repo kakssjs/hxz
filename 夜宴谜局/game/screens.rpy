@@ -452,7 +452,7 @@ style main_menu_version is main_menu_text
 
 ## 垂幡标题：竖排鎏金绢黄
 style mm_title:
-    font "fonts/SourceHanSansLite.ttf"
+    font "fonts/WenKaiGB.ttf"
     size 56
     color "#f0e2bd"
     vertical True

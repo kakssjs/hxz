@@ -38,6 +38,10 @@ jobs:
       - name: 复制项目到纯 ASCII 路径
         run: cp -r 夜宴谜局 yeyan_game
 
+      - name: 把网页加载页模板换成夜宴谜局主题
+        run: |
+          python3 .github/web_index_patch.py "renpy-${RENPY_VERSION}-sdk/web" "yeyan_game"
+
       - name: 脚本检查（lint，仅输出报告，不阻断构建）
         continue-on-error: true
         run: |
