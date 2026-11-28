@@ -1,4 +1,4 @@
-## 第二幕【观舞】——权威文本来自 前三幕对话(1).docx
+﻿## 第二幕【观舞】——权威文本来自 前三幕对话(1).docx
 
 label act2_start:
     $ store.ke_left = 12
@@ -75,7 +75,7 @@ label act2_obj_deming_gone:
 
 ## ---------------- 德明和尚 ----------------
 label act2_deming:
-    show deming at guest_forward(0.555, 0.47)
+    show deming at guest_forward(0.46, 0.56)
     pause 0.65
     call introduce_guest("deming")
     if elapsed() <= 7:
@@ -115,7 +115,7 @@ label act2_deming:
 
 ## ---------------- 朱铣 ----------------
 label act2_zhuxian:
-    show zhu at guest_forward(0.665, 0.76)
+    show zhu at guest_forward(0.665, 0.68)
     pause 0.65
     call introduce_guest("zhu")
     menu:
@@ -166,7 +166,7 @@ label act2_zhuxian:
 
 ## ---------------- 韩熙载 ----------------
 label act2_hanxizai:
-    show han at guest_forward(0.265, 0.7)
+    show han at guest_forward(0.30, 0.52)
     pause 0.65
     call introduce_guest("han")
     menu:
@@ -198,7 +198,7 @@ label act2_hanxizai:
 
 ## ---------------- 王屋山 ----------------
 label act2_wangwushan:
-    show wangwushan at guest_forward(0.7, 0.8)
+    show wangwushan at guest_forward(0.69, 0.76)
     pause 0.65
     call introduce_guest("wangwushan")
     menu:
@@ -226,7 +226,7 @@ label act2_wangwushan:
 
 ## ---------------- 舒雅 ----------------
 label act2_shuya:
-    show shuya at guest_forward(0.345, 0.47)
+    show shuya at guest_forward(0.36, 0.56)
     pause 0.65
     call introduce_guest("shuya")
     $ spend_time(1)
@@ -242,7 +242,7 @@ label act2_shuya:
 
 ## ---------------- 李家明 ----------------
 label act2_lijiaming:
-    show lijiaming at guest_forward(0.462, 0.48)
+    show lijiaming at guest_forward(0.53, 0.56)
     pause 0.65
     call introduce_guest("lijiaming")
     menu:

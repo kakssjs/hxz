@@ -1,4 +1,4 @@
-## 第三幕【暂歇】——权威文本来自 前三幕对话(1).docx
+﻿## 第三幕【暂歇】——权威文本来自 前三幕对话(1).docx
 ## 本幕的核心产出是【第三证：袖中密笺】
 
 label act3_start:
@@ -69,7 +69,7 @@ label act3_obj_yuandun:
 
 ## ---------------- 朱铣：按袖藏笺核心交互 ----------------
 label act3_zhuxian:
-    show zhu at guest_forward(0.665, 0.76)
+    show zhu at guest_forward(0.665, 0.68)
     pause 0.65
     call introduce_guest("zhu")
     $ zx_wary = flag("zhuxian_wary_from_flower") or flag("zhuxian_wary_late") or has_clue("zengcuo_huashi") or flag("act2_exposed_on_zhuxian")
@@ -112,8 +112,6 @@ label act3_zhuxian:
                 a "舒雅去拦住了其他外客，拾取动作的露相判定降低一档。"
             $ learn_clue("miji_dizheng", "第三证　藏匿：袖中密笺")
             narrator_c "笺文：‘今夜情形，需尽快入奏。韩府客杂，有北音。’"
-            call show_clip_once("clip_zhuxian", "朱铣", "袖中藏笺", flagname="clip_act3_zhuxian")
-
         "赠花+试探" if store.has_flower:
             $ spend_time(3)
             zhu_c "花？顾画师这时候还有雅兴。不过，茶凉了，花也留不住，顾画师还是自己收着吧。"
@@ -134,7 +132,7 @@ label act3_zhuxian:
 
 ## ---------------- 李家明 ----------------
 label act3_lijiaming:
-    show lijiaming at guest_forward(0.462, 0.48)
+    show lijiaming at guest_forward(0.53, 0.56)
     pause 0.65
     call introduce_guest("lijiaming")
     menu:
@@ -158,7 +156,7 @@ label act3_lijiaming:
 
 ## ---------------- 舒雅 ----------------
 label act3_shuya:
-    show shuya at guest_forward(0.345, 0.47)
+    show shuya at guest_forward(0.36, 0.56)
     pause 0.65
     call introduce_guest("shuya")
     $ spend_time(1)
@@ -178,7 +176,7 @@ label act3_shinv:
 
 ## ---------------- 韩熙载 ----------------
 label act3_hanxizai:
-    show han at guest_forward(0.265, 0.7)
+    show han at guest_forward(0.30, 0.52)
     pause 0.65
     call introduce_guest("han")
     $ spend_time(1)
@@ -189,13 +187,13 @@ label act3_hanxizai:
 
 ## ---------------- 王屋山 / 李姬 ----------------
 label act3_women:
-    show wangwushan at guest_forward(0.7, 0.8)
+    show wangwushan at guest_forward(0.69, 0.76)
     pause 0.65
     call introduce_guest("wangwushan")
     $ spend_time(1)
     wws_c "舞罢了，只想歇息。"
     hide wangwushan
-    show liji at guest_forward(0.115, 0.75)
+    show liji at guest_forward(0.10, 0.62)
     pause 0.65
     call introduce_guest("liji")
     liji_c "画师，可要听曲？"

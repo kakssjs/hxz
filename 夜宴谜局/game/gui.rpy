@@ -85,7 +85,7 @@ define gui.title_text_size = 50
 ## Main and Game Menus #########################################################
 
 ## The images used for the main and game menus.
-## 主菜单实际使用 videos.rpy 中的循环视频（mm_movie），此图为视频未就绪时的回退帧。
+## 主菜单使用新画静帧（gui/main_menu_still.jpg）；videos.rpy 中的 mm_movie 现指向同一静帧。
 define gui.main_menu_background = "gui/main_menu_still.jpg"
 define gui.game_menu_background = "gui/game_menu.jpg"
 

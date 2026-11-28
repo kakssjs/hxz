@@ -87,7 +87,7 @@ transform hud_urgent_pulse:
 
 
 ################################################################################
-## 热区（坐标基于 crowd.jpg 1280x720 中的人物/陈设位置）
+## 热区（坐标基于新版宴会视频 1280x720 帧中的人物/陈设位置，对应 crowd.jpg）
 ################################################################################
 
 ## 通用墨点按钮（带呼吸动画）
@@ -103,99 +103,99 @@ screen dot(x, y, tip, jump_to, size=1.0):
 
 
 screen crowd_hotspots_act1():
-    ## —— 人物 ——
-    use dot(0.115, 0.58, "李姬｜点击交谈", "act1_liji")
-    use dot(0.265, 0.47, "韩熙载｜点击交谈", "act1_hanxizai")
-    use dot(0.605, 0.425, "郎粲｜点击交谈", "act1_langcan")
-    use dot(0.665, 0.545, "朱铣｜点击交谈", "act1_zhuxian")
-    use dot(0.555, 0.275, "陈致雍｜点击交谈", "act1_chenzhiyong")
-    use dot(0.462, 0.295, "李家明｜点击交谈", "act1_lijiaming")
-    use dot(0.70, 0.585, "王屋山｜点击交谈", "act1_wangwushan")
-    use dot(0.345, 0.27, "舒雅｜点击交谈", "act1_shuya")
+    ## —— 人物（坐标按新版宴会视频 2026-11-29 重新标定）——
+    use dot(0.10, 0.55, "李姬｜点击交谈", "act1_liji")
+    use dot(0.30, 0.42, "韩熙载｜点击交谈", "act1_hanxizai")
+    use dot(0.62, 0.44, "郎粲｜点击交谈", "act1_langcan")
+    use dot(0.665, 0.56, "朱铣｜点击交谈", "act1_zhuxian")
+    use dot(0.46, 0.44, "陈致雍｜点击交谈", "act1_chenzhiyong")
+    use dot(0.53, 0.44, "李家明｜点击交谈", "act1_lijiaming")
+    use dot(0.69, 0.64, "王屋山｜点击交谈", "act1_wangwushan")
+    use dot(0.36, 0.44, "舒雅｜点击交谈", "act1_shuya")
     ## 阿簪：领花（领过即消失）
     if not store.has_flower:
-        use dot(0.045, 0.87, "阿簪｜领取辛夷花", "act1_flower", size=0.8)
+        use dot(0.10, 0.88, "阿簪｜领取辛夷花", "act1_flower", size=0.8)
 
     ## —— 物件（搜过即消失）——
     if not flag("seen_zuota"):
-        use dot(0.60, 0.52, "坐榻（罗汉床）｜搜证 · 1 刻", "act1_obj_zuota", size=0.9)
+        use dot(0.575, 0.48, "坐榻（罗汉床）｜搜证 · 1 刻", "act1_obj_zuota", size=0.9)
     if not flag("seen_dengguayi"):
-        use dot(0.435, 0.72, "灯挂椅｜搜证 · 1 刻", "act1_obj_dengguayi", size=0.9)
+        use dot(0.475, 0.68, "灯挂椅｜搜证 · 1 刻", "act1_obj_dengguayi", size=0.9)
     if not flag("seen_pipa"):
-        use dot(0.10, 0.70, "曲颈琵琶｜搜证 · 1 刻", "act1_obj_pipa", size=0.9)
+        use dot(0.105, 0.70, "曲颈琵琶｜搜证 · 1 刻", "act1_obj_pipa", size=0.9)
     if not flag("seen_paiban"):
-        use dot(0.45, 0.415, "檀木拍板｜搜证 · 1 刻", "act1_obj_paiban", size=0.9)
+        use dot(0.43, 0.58, "檀木拍板｜搜证 · 1 刻", "act1_obj_paiban", size=0.9)
     if not flag("seen_pingfeng"):
-        use dot(0.14, 0.35, "彩绘山水屏风｜搜证 · 1 刻", "act1_obj_pingfeng", size=0.9)
+        use dot(0.135, 0.36, "彩绘山水屏风｜搜证 · 1 刻", "act1_obj_pingfeng", size=0.9)
     if not flag("seen_chazhan"):
-        use dot(0.50, 0.615, "宴饮长桌与矮几｜搜证 · 1 刻", "act1_obj_chazhan", size=0.9)
+        use dot(0.545, 0.70, "宴饮长桌与矮几｜搜证 · 1 刻", "act1_obj_chazhan", size=0.9)
     if not flag("seen_jiegu"):
-        use dot(0.735, 0.66, "红漆羯鼓（鼓架）｜搜证 · 1 刻", "act1_obj_jiegu", size=0.9)
+        use dot(0.80, 0.60, "红漆羯鼓（鼓架）｜搜证 · 1 刻", "act1_obj_jiegu", size=0.9)
     ## 内寝：反复张望有露相风险，标记不消失
-    use dot(0.86, 0.50, "床榻与帷帐（内寝）｜张望 · 1 刻（勿连看）", "act1_obj_neiqin", size=0.9)
+    use dot(0.94, 0.40, "床榻与帷帐（内寝）｜张望 · 1 刻（勿连看）", "act1_obj_neiqin", size=0.9)
 
-    ## 视线网络（不耗刻）
-    use nav_plaque(0.03, 0.92, "开启视线网络（不耗刻）", "act1_vision")
+    ## 视线网络（不耗刻）—— 收纳进左上功能牌，不占场景
+    use nav_plaque(0.03, 0.06, "视线网络（不耗刻）", "act1_vision")
 
 
 screen crowd_hotspots_act2():
     ## —— 人物 ——
-    use dot(0.265, 0.47, "韩熙载｜点击交谈", "act2_hanxizai")
-    use dot(0.665, 0.545, "朱铣｜点击交谈", "act2_zhuxian")
-    use dot(0.70, 0.585, "王屋山｜点击交谈", "act2_wangwushan")
-    use dot(0.345, 0.27, "舒雅｜点击交谈", "act2_shuya")
-    use dot(0.462, 0.295, "李家明｜点击交谈", "act2_lijiaming")
+    use dot(0.30, 0.42, "韩熙载｜点击交谈", "act2_hanxizai")
+    use dot(0.665, 0.56, "朱铣｜点击交谈", "act2_zhuxian")
+    use dot(0.69, 0.64, "王屋山｜点击交谈", "act2_wangwushan")
+    use dot(0.36, 0.44, "舒雅｜点击交谈", "act2_shuya")
+    use dot(0.53, 0.44, "李家明｜点击交谈", "act2_lijiaming")
     if not store.deming_left:
-        use dot(0.555, 0.275, "德明和尚｜点击交谈", "act2_deming")
+        use dot(0.46, 0.44, "德明和尚｜点击交谈", "act2_deming")
     elif not flag("act2_deming_gone_noted"):
-        use dot(0.555, 0.275, "德明已去｜查看空位", "act2_obj_deming_gone", size=0.8)
+        use dot(0.46, 0.44, "德明已去｜查看空位", "act2_obj_deming_gone", size=0.8)
 
     ## —— 物件 ——
     if not flag("act2_seen_jiegu"):
-        use dot(0.735, 0.66, "红漆羯鼓与鼓槌（韩公擂鼓）｜搜证 · 1 刻", "act2_obj_jiegu", size=0.9)
+        use dot(0.80, 0.60, "红漆羯鼓与鼓槌（韩公擂鼓）｜搜证 · 1 刻", "act2_obj_jiegu", size=0.9)
     if not flag("act2_seen_wuwu"):
-        use dot(0.695, 0.72, "六幺舞步（王屋山）｜搜证 · 1 刻", "act2_obj_wuwu", size=0.9)
+        use dot(0.72, 0.66, "六幺舞步（王屋山）｜搜证 · 1 刻", "act2_obj_wuwu", size=0.9)
     if not flag("act2_seen_yizi"):
-        use dot(0.435, 0.72, "靠背椅（列席者）｜观察 · 1 刻", "act2_obj_yizi", size=0.9)
+        use dot(0.475, 0.68, "靠背椅（列席者）｜观察 · 1 刻", "act2_obj_yizi", size=0.9)
 
-    ## 视线网络（耗 1 刻）
-    use nav_plaque(0.03, 0.92, "开启视线网络（1 刻）", "act2_vision")
+    ## 视线网络（耗 1 刻）—— 收纳进左上功能牌，不占场景
+    use nav_plaque(0.03, 0.06, "视线网络（1 刻）", "act2_vision")
 
 
 screen crowd_hotspots_act3():
     ## —— 人物 ——
-    use dot(0.665, 0.545, "朱铣｜点击交谈/观察", "act3_zhuxian")
-    use dot(0.462, 0.295, "李家明｜点击交谈", "act3_lijiaming")
-    use dot(0.345, 0.27, "舒雅｜点击交谈", "act3_shuya")
-    use dot(0.265, 0.47, "韩熙载｜点击交谈", "act3_hanxizai")
-    use dot(0.70, 0.585, "王屋山/李姬｜点击交谈", "act3_women")
-    use dot(0.42, 0.42, "侍女｜询问", "act3_shinv", size=0.8)
+    use dot(0.665, 0.56, "朱铣｜点击交谈/观察", "act3_zhuxian")
+    use dot(0.53, 0.44, "李家明｜点击交谈", "act3_lijiaming")
+    use dot(0.36, 0.44, "舒雅｜点击交谈", "act3_shuya")
+    use dot(0.30, 0.42, "韩熙载｜点击交谈", "act3_hanxizai")
+    use dot(0.69, 0.64, "王屋山/李姬｜点击交谈", "act3_women")
+    use dot(0.42, 0.50, "侍女｜询问", "act3_shinv", size=0.8)
 
     ## —— 物件 ——
     ## 帷帐/圆墩：反复有露相风险，标记不消失
-    use dot(0.86, 0.50, "金花帷帐大床（内寝）｜查看 · 1 刻（勿连看）", "act3_obj_chuangta", size=0.9)
+    use dot(0.94, 0.40, "金花帷帐大床（内寝）｜查看 · 1 刻（勿连看）", "act3_obj_chuangta", size=0.9)
     if not flag("act3_seen_cha"):
-        use dot(0.50, 0.615, "茶盏食几｜搜证 · 1 刻", "act3_obj_cha", size=0.9)
+        use dot(0.545, 0.70, "茶盏食几｜搜证 · 1 刻", "act3_obj_cha", size=0.9)
     if not flag("act3_seen_pingfeng"):
-        use dot(0.14, 0.35, "彩绘山水屏风｜观察 · 1 刻", "act3_obj_pingfeng", size=0.9)
-    use dot(0.40, 0.78, "竹编圆墩｜查看 · 1 刻（勿连看）", "act3_obj_yuandun", size=0.9)
+        use dot(0.135, 0.36, "彩绘山水屏风｜观察 · 1 刻", "act3_obj_pingfeng", size=0.9)
+    use dot(0.46, 0.75, "竹编圆墩｜查看 · 1 刻（勿连看）", "act3_obj_yuandun", size=0.9)
 
 
 screen crowd_hotspots_act4():
     ## —— 人物 ——
-    use dot(0.665, 0.545, "朱铣｜点击交谈/观察", "act4_zhuxian")
-    use dot(0.265, 0.47, "韩熙载｜点击交谈", "act4_hanxizai")
-    use dot(0.345, 0.27, "舒雅｜点击交谈", "act4_shuya")
-    use dot(0.462, 0.295, "李家明｜点击交谈", "act4_lijiaming")
-    use dot(0.70, 0.585, "王屋山｜点击交谈", "act4_wangwushan")
-    use dot(0.115, 0.58, "李姬｜点击交谈", "act4_liji")
-    use dot(0.555, 0.275, "德明已去｜空位", "act4_obj_deming_gone", size=0.8)
+    use dot(0.665, 0.56, "朱铣｜点击交谈/观察", "act4_zhuxian")
+    use dot(0.30, 0.42, "韩熙载｜点击交谈", "act4_hanxizai")
+    use dot(0.36, 0.44, "舒雅｜点击交谈", "act4_shuya")
+    use dot(0.53, 0.44, "李家明｜点击交谈", "act4_lijiaming")
+    use dot(0.69, 0.64, "王屋山｜点击交谈", "act4_wangwushan")
+    use dot(0.10, 0.55, "李姬｜点击交谈", "act4_liji")
+    use dot(0.46, 0.44, "德明已去｜空位", "act4_obj_deming_gone", size=0.8)
 
     ## —— 物件 ——
     if not flag("act4_seen_yuebu"):
-        use dot(0.50, 0.70, "笛与筹策（乐部）｜观察气口 · 1 刻", "act4_obj_yuebu", size=0.9)
+        use dot(0.545, 0.70, "笛与筹策（乐部）｜观察气口 · 1 刻", "act4_obj_yuebu", size=0.9)
     ## 屏风：可反复进入屏后（第 3 次起有巡场露相风险，舒雅混熟可挡）
-    use dot(0.14, 0.35, "彩绘山水屏风｜屏后偷听 · 1 刻", "act4_obj_pinghou", size=0.9)
+    use dot(0.135, 0.36, "彩绘山水屏风｜屏后偷听 · 1 刻", "act4_obj_pinghou", size=0.9)
 
 
 ################################################################################
@@ -218,6 +218,14 @@ screen act_hud(act_title):
             else:
                 text "更漏 · [ke_left] 刻":
                     style "hud_time"
+
+    ## 左上角：回主菜单 / 退出游戏（探索时随时可离开）
+    hbox:
+        style_prefix "hud_sys"
+        xpos 0.015 ypos 0.03 xanchor 0.0
+
+        textbutton "☰ 主菜单" action MainMenu()
+        textbutton "✕ 退出" action Quit(confirm=False)
 
 
 style hud_time_urgent:
@@ -265,3 +273,19 @@ style hud_nav_text:
     size 20
     idle_color "#d8c9a8"
     hover_color "#f6e7bd"
+
+## 左上角系统按钮（主菜单/退出）：小巧低调，不遮挡画面
+style hud_sys_button is button
+style hud_sys_button_text is button_text
+
+style hud_sys_button:
+    background Frame("gui/gm_panel.png", 28, 28, 28, 28)
+    xpadding 12
+    ypadding 5
+    left_margin 6
+
+style hud_sys_button_text:
+    size 17
+    idle_color "#c4b48f"
+    hover_color "#f6e7bd"
+    outlines [(1, "#000000aa", 0, 1)]

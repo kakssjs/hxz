@@ -1,4 +1,4 @@
-## 第一幕【听乐】——权威文本来自 前三幕对话(1).docx，本文件是忠实的交互实现
+﻿## 第一幕【听乐】——权威文本来自 前三幕对话(1).docx，本文件是忠实的交互实现
 ## 不改写原文剧情，仅把文字脚本转成 Ren'Py 的可点击流程
 
 label act1_start:
@@ -84,6 +84,7 @@ label act1_obj_jiegu:
 label act1_flower:
     $ store.has_flower = True
     a "花能搭桥。赠给谁，谁才愿意听你的试探话。但别乱送，送错人，聪明的可就不理你了。"
+    $ learn_clue("xin_yi_hua", "辛夷花与花囊")
     jump act1_hub
 
 label act1_vision:
@@ -97,7 +98,7 @@ label act1_vision:
 
 ## ---------------- 郎粲 ----------------
 label act1_langcan:
-    show lang at guest_forward(0.605, 0.59)
+    show lang at guest_forward(0.62, 0.56)
     pause 0.65
     call introduce_guest("lang")
     menu:
@@ -136,7 +137,7 @@ label act1_langcan:
 
 ## ---------------- 朱铣 ----------------
 label act1_zhuxian:
-    show zhu at guest_forward(0.665, 0.76)
+    show zhu at guest_forward(0.665, 0.68)
     pause 0.65
     call introduce_guest("zhu")
     menu:
@@ -184,7 +185,7 @@ label act1_zhuxian:
 
 ## ---------------- 陈致雍 ----------------
 label act1_chenzhiyong:
-    show chen at guest_forward(0.555, 0.47)
+    show chen at guest_forward(0.46, 0.56)
     pause 0.65
     call introduce_guest("chen")
     menu:
@@ -211,7 +212,7 @@ label act1_chenzhiyong:
 
 ## ---------------- 李家明 ----------------
 label act1_lijiaming:
-    show lijiaming at guest_forward(0.462, 0.48)
+    show lijiaming at guest_forward(0.53, 0.56)
     pause 0.65
     call introduce_guest("lijiaming")
     menu:
@@ -239,7 +240,7 @@ label act1_lijiaming:
 
 ## ---------------- 李姬 ----------------
 label act1_liji:
-    show liji at guest_forward(0.115, 0.75)
+    show liji at guest_forward(0.10, 0.62)
     pause 0.65
     call introduce_guest("liji")
     menu:
@@ -266,7 +267,7 @@ label act1_liji:
 
 ## ---------------- 王屋山 ----------------
 label act1_wangwushan:
-    show wangwushan at guest_forward(0.7, 0.8)
+    show wangwushan at guest_forward(0.69, 0.76)
     pause 0.65
     call introduce_guest("wangwushan")
     menu:
@@ -289,7 +290,7 @@ label act1_wangwushan:
 
 ## ---------------- 舒雅 ----------------
 label act1_shuya:
-    show shuya at guest_forward(0.345, 0.47)
+    show shuya at guest_forward(0.36, 0.56)
     pause 0.65
     call introduce_guest("shuya")
     if flag("seen_chuangta"):
@@ -304,7 +305,7 @@ label act1_shuya:
 
 ## ---------------- 韩熙载 ----------------
 label act1_hanxizai:
-    show han at guest_forward(0.265, 0.7)
+    show han at guest_forward(0.30, 0.52)
     pause 0.65
     call introduce_guest("han")
     menu:

@@ -8,6 +8,14 @@ renpy-sdk.zip
 夜宴谜局/game/saves/
 夜宴谜局/log.txt
 
+# 网页构建产物（CI 自动生成，不入库）
+site/
+site.zip
+夜宴谜局/progressive_download.txt
+
+# 本地临时工作目录（抽帧、中间产物）
+_work_tmp/
+
 # 常见系统文件
 .DS_Store
 Thumbs.db

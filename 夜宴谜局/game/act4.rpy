@@ -1,4 +1,4 @@
-## 第四幕【清吹】——按 工作大纲.md 第五节细纲实现（原标注提案，经作者确认补全）
+﻿## 第四幕【清吹】——按 工作大纲.md 第五节细纲实现（原标注提案，经作者确认补全）
 ## 核心机制：乐声掩盖与换气间隙——屏后偷听必须先观察乐师气口
 ## 衔接：第三幕已拿到【第三证：袖中密笺】（或未拿到），本幕产出【屏后之语】
 
@@ -60,7 +60,7 @@ label act4_obj_deming_gone:
 
 ## ---------------- 人物 ----------------
 label act4_zhuxian:
-    show zhu at guest_forward(0.665, 0.76)
+    show zhu at guest_forward(0.665, 0.68)
     pause 0.65
     call introduce_guest("zhu")
     menu:
@@ -92,7 +92,7 @@ label act4_zhuxian:
     jump act4_hub
 
 label act4_hanxizai:
-    show han at guest_forward(0.265, 0.7)
+    show han at guest_forward(0.30, 0.52)
     pause 0.65
     call introduce_guest("han")
     $ spend_time(1)
@@ -103,7 +103,7 @@ label act4_hanxizai:
     jump act4_hub
 
 label act4_shuya:
-    show shuya at guest_forward(0.345, 0.47)
+    show shuya at guest_forward(0.36, 0.56)
     pause 0.65
     call introduce_guest("shuya")
     $ spend_time(1)
@@ -113,7 +113,7 @@ label act4_shuya:
     jump act4_hub
 
 label act4_lijiaming:
-    show lijiaming at guest_forward(0.462, 0.48)
+    show lijiaming at guest_forward(0.53, 0.56)
     pause 0.65
     call introduce_guest("lijiaming")
     $ spend_time(1)
@@ -123,7 +123,7 @@ label act4_lijiaming:
     jump act4_hub
 
 label act4_wangwushan:
-    show wangwushan at guest_forward(0.7, 0.8)
+    show wangwushan at guest_forward(0.69, 0.76)
     pause 0.65
     call introduce_guest("wangwushan")
     $ spend_time(1)
@@ -133,7 +133,7 @@ label act4_wangwushan:
     jump act4_hub
 
 label act4_liji:
-    show liji at guest_forward(0.115, 0.75)
+    show liji at guest_forward(0.10, 0.62)
     pause 0.65
     call introduce_guest("liji")
     $ spend_time(1)

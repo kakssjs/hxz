@@ -251,14 +251,16 @@ screen quick_menu():
             xalign 0.5
             yalign 1.0
 
-            textbutton _("Back") action Rollback()
-            textbutton _("History") action ShowMenu('history')
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Save") action ShowMenu('save')
-            textbutton _("Q.Save") action QuickSave()
-            textbutton _("Q.Load") action QuickLoad()
-            textbutton _("Prefs") action ShowMenu('preferences')
+            textbutton _("回退") action Rollback()
+            textbutton _("历史") action ShowMenu('history')
+            textbutton _("快进") action Skip() alternate Skip(fast=True, confirm=True)
+            textbutton _("自动") action Preference("auto-forward", "toggle")
+            textbutton _("保存") action ShowMenu('save')
+            textbutton _("快存") action QuickSave()
+            textbutton _("快读") action QuickLoad()
+            textbutton _("设置") action ShowMenu('preferences')
+            textbutton _("主菜单") action MainMenu()
+            textbutton _("退出") action Quit(confirm=False)
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -276,6 +278,7 @@ style quick_button:
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
+    size 17
 
 
 ################################################################################
