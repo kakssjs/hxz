@@ -226,15 +226,16 @@ style choice_button_text is button_text
 
 style choice_button is default:
     xsize 380
-    padding (14, 9, 14, 9)
-    background Solid("#000000b8")
-    hover_background Solid("#7a3d00e0")
+    padding (16, 10, 16, 10)
+    background Frame("gui/gm_panel.png", 28, 28, 28, 28)
+    hover_background Solid("#3a2610d9")
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
     size 24
-    idle_color "#e8dcc4"
-    hover_color "#ffffff"
+    idle_color "#d8c9a8"
+    hover_color "#f6e7bd"
+    outlines [(1, "#000000aa", 0, 1)]
 
 
 ## Quick Menu screen ###########################################################
@@ -373,40 +374,57 @@ screen main_menu():
     ## 循环宴会全景视频（menu_bg.webm），静止时回退到定格帧
     add "mm_movie"
 
-    ## 左侧纵向渐暗 + 底部横向渐暗，保证文字可读
+    ## 氛围压暗层
     add "gui/mm_scrim.png"
     add "gui/mm_bottom.png"
 
-    ## 左上：竖排标题 + 朱印 + 副题（固定坐标，避免与按钮挤压重叠）
-    vbox:
-        xalign 0.075
-        ypos 26
-        spacing 16
+    ## 左侧垂幡：竖排标题 + 朱印（绢底金边，从屏顶垂下）
+    fixed:
+        xpos 64
+        ypos 0
+        xysize (156, 430)
+
+        add "gui/mm_banner.png"
 
         text "夜宴谜局":
             style "mm_title"
+            xalign 0.5
+            ypos 42
 
-        hbox:
-            spacing 12
-            yalign 1.0
+        frame:
+            style "mm_seal"
+            xalign 0.5
+            ypos 320
 
-            frame:
-                style "mm_seal"
-                text "夜宴\n谜局":
-                    style "mm_seal_text"
+            text "夜宴\n谜局":
+                style "mm_seal_text"
 
-            text "入席观宴\n暗中搜证":
-                style "mm_motto"
+    ## 右侧立轴画卷：工笔画风韩熙载像
+    add "gui/mm_scroll.png" xpos 1080 ypos 0
+
+    ## 整屏鎏金细线边框
+    add "gui/mm_frame.png"
+
+    ## 左下漆盘菜单
+    frame:
+        style "mm_panel"
+        xpos 56
+        ypos 440
+
+        use mm_nav
+
+    ## 右下信息（绢黄小字，右对齐）
+    vbox:
+        xalign 0.97
+        yalign 1.0
+        yoffset -22
+        spacing 5
 
         text "改编自五代顾闳中《韩熙载夜宴图》":
-            style "mm_subtitle"
+            style "mm_info"
 
-    ## 左下：菜单按钮
-    use mm_nav
-
-    ## 右下角说明
-    text "互动搜证推理　人物台词均为原创　玩法节奏参考见「关于」页":
-        style "mm_footer"
+        text "互动搜证推理　人物台词均为原创　玩法参考见「关于」页":
+            style "mm_info_dim"
 
 
 screen mm_nav():
@@ -414,9 +432,7 @@ screen mm_nav():
     vbox:
         style_prefix "mm"
 
-        xalign 0.075
-        ypos 404
-        spacing 9
+        spacing 4
 
         textbutton _("开始夜宴") action Start()
         textbutton _("读取画卷") action ShowMenu("load")
@@ -434,55 +450,75 @@ style main_menu_text is gui_text
 style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
-## 主菜单标题：竖排
+## 垂幡标题：竖排鎏金绢黄
 style mm_title:
     font "fonts/SourceHanSansLite.ttf"
-    size 54
-    color "#ecdfc0"
+    size 56
+    color "#f0e2bd"
     vertical True
-    kerning 6
-    line_spacing -4
-    outlines [(2, "#100c06cc", 1, 1), (6, "#100c0655", 3, 3)]
+    kerning 4
+    line_spacing 10
+    outlines [(2, "#120c06dd", 1, 1), (5, "#120c0666", 2, 2)]
 
 ## 朱印
 style mm_seal:
-    background Solid("#9e2b25")
-    padding (10, 10, 10, 10)
-    yalign 0.5
+    background Solid("#a12b23")
+    padding (9, 9, 9, 9)
 
 style mm_seal_text:
-    size 22
-    color "#f5efe0"
+    size 20
+    color "#f7efe2"
     line_spacing 4
     text_align 0.5
 
-style mm_motto:
-    size 19
-    color "#c9bc9c"
-    line_spacing 8
-    yalign 0.5
-    outlines [(1, "#000000aa", 0, 1)]
+## 漆盘
+style mm_panel:
+    background "gui/mm_panel.png"
+    padding (22, 15, 22, 15)
 
-style mm_subtitle:
-    size 18
-    color "#b0a381"
-    outlines [(1, "#000000aa", 0, 1)]
-
-style mm_footer:
-    size 15
-    color "#9c9276"
-    xalign 0.98
-    yalign 1.0
-    yoffset -12
-    text_align 1.0
-    outlines [(1, "#000000aa", 0, 1)]
-
+## 漆盘内按钮
 style mm_button is navigation_button
 style mm_button_text is navigation_button_text
 
 style mm_button:
-    xminimum 300
-    ypadding 7
+    xminimum 320
+    ypadding 5
+
+style mm_button_text:
+    size 21
+
+## 右下信息小字
+style mm_info:
+    size 15
+    color "#d8c9a8"
+    text_align 1.0
+    outlines [(1, "#000000aa", 0, 1)]
+
+style mm_info_dim:
+    size 13
+    color "#9c9276"
+    text_align 1.0
+    outlines [(1, "#000000aa", 0, 1)]
+
+style main_menu_frame:
+    xsize 280
+    yfill True
+
+style main_menu_vbox:
+    xalign 1.0
+    xoffset -20
+    xsize 960
+    yalign 1.0
+    yoffset -20
+
+style main_menu_text:
+    properties gui.text_properties("main_menu", accent=True)
+
+style main_menu_title:
+    properties gui.text_properties("title")
+
+style main_menu_version:
+    properties gui.text_properties("version")
 
 style main_menu_frame:
     xsize 280
@@ -597,7 +633,7 @@ style game_menu_outer_frame:
     bottom_padding 30
     top_padding 120
 
-    background "gui/overlay/game_menu.png"
+    background Frame("gui/gm_panel.png", 28, 28, 28, 28)
 
 style game_menu_navigation_frame:
     xsize 280
@@ -1283,7 +1319,7 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
+    background Frame("gui/gm_panel.png", 28, 28, 28, 28)
     padding gui.confirm_frame_borders.padding
     xalign .5
     yalign .5
