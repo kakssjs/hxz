@@ -14,114 +14,87 @@ label act1_hub:
         jump act1_timeup
     if store.exposed_this_act:
         jump act1_exposed
-    menu:
-        "【第一幕　听乐】剩余 [ke_left] 刻 —— 选择要做的事"
+    call screen act1_scene
 
-        "搜证：坐榻（罗汉床）" if not flag("seen_zuota"):
-            $ spend_time(1)
-            $ set_flag("seen_zuota")
-            scene bg act1
-            a "榻为尊贵坐具，同榻者为上宾。你看，韩熙载和郎粲坐在一起。郎粲虽是状元，但能上主榻，说明韩公很给他面子。"
-            $ learn_clue("zuoci_zunbei", "同榻尊卑")
-            jump act1_hub
+## ---------------- 场景点触：物件搜证 ----------------
+label act1_obj_zuota:
+    $ spend_time(1)
+    $ set_flag("seen_zuota")
+    scene bg act1
+    a "榻为尊贵坐具，同榻者为上宾。你看，韩熙载和郎粲坐在一起。郎粲虽是状元，但能上主榻，说明韩公很给他面子。"
+    $ learn_clue("zuoci_zunbei", "同榻尊卑")
+    jump act1_hub
 
-        "搜证：靠背椅（灯挂椅）" if not flag("seen_dengguayi"):
-            $ spend_time(1)
-            $ set_flag("seen_dengguayi")
-            a "这是高型坐具，坐在这种椅子上的人，身份不如榻上，但位置极好。你看朱铣，坐得不远不近，正好能听清主人说的每一句话。"
-            $ learn_clue("liexi_qinshu", "列席亲疏")
-            jump act1_hub
+label act1_obj_dengguayi:
+    $ spend_time(1)
+    $ set_flag("seen_dengguayi")
+    a "这是高型坐具，坐在这种椅子上的人，身份不如榻上，但位置极好。你看朱铣，坐得不远不近，正好能听清主人说的每一句话。"
+    $ learn_clue("liexi_qinshu", "列席亲疏")
+    jump act1_hub
 
-        "搜证：曲颈琵琶（李姬怀中）" if not flag("seen_pipa"):
-            $ spend_time(1)
-            $ set_flag("seen_pipa")
-            a "曲颈琵琶，自西域传入，竖抱拨弦。这满屋子人，其实都在看这把琴。"
-            call show_clip_once("clip_liji", "李姬", "曲颈琵琶", flagname="clip_act1_pipa")
-            $ learn_clue("qujing_pipa", "曲颈琵琶")
-            jump act1_hub
+label act1_obj_pipa:
+    $ spend_time(1)
+    $ set_flag("seen_pipa")
+    a "曲颈琵琶，自西域传入，竖抱拨弦。这满屋子人，其实都在看这把琴。"
+    call show_clip_once("clip_liji", "李姬", "曲颈琵琶", flagname="clip_act1_pipa")
+    $ learn_clue("qujing_pipa", "曲颈琵琶")
+    jump act1_hub
 
-        "搜证：檀木拍板（李家明手中）" if not flag("seen_paiban"):
-            $ spend_time(1)
-            $ set_flag("seen_paiban")
-            a "檀木拍板，分握两手撞击，控着全场的节奏。李家明手稳，耳朵也尖，这席间谁多说了半句话，他准能记住。"
-            $ learn_clue("paiban", "拍板")
-            jump act1_hub
+label act1_obj_paiban:
+    $ spend_time(1)
+    $ set_flag("seen_paiban")
+    a "檀木拍板，分握两手撞击，控着全场的节奏。李家明手稳，耳朵也尖，这席间谁多说了半句话，他准能记住。"
+    $ learn_clue("paiban", "拍板")
+    jump act1_hub
 
-        "搜证：彩绘山水屏风" if not flag("seen_pingfeng"):
-            $ spend_time(1)
-            $ set_flag("seen_pingfeng")
-            a "屏风既分隔段落，又作画中画。这屏风后头能藏人，也能偷听。待会儿第四幕，你少不了要往屏风后头钻。"
-            $ learn_clue("pingfeng_zhangmu", "屏风障目")
-            jump act1_hub
+label act1_obj_pingfeng:
+    $ spend_time(1)
+    $ set_flag("seen_pingfeng")
+    a "屏风既分隔段落，又作画中画。这屏风后头能藏人，也能偷听。待会儿第四幕，你少不了要往屏风后头钻。"
+    $ learn_clue("pingfeng_zhangmu", "屏风障目")
+    jump act1_hub
 
-        "搜证：宴饮长桌与矮几" if not flag("seen_chazhan"):
-            $ spend_time(1)
-            $ set_flag("seen_chazhan")
-            a "茶盏和酒盏分列，注子在温碗里温着。你一碰这桌子，旁边添茶的侍女可就记住你了。"
-            $ learn_clue("zhuzi_wenwan", "注子温碗与茶盏")
-            $ set_flag("shinv_remembers")
-            jump act1_hub
+label act1_obj_chazhan:
+    $ spend_time(1)
+    $ set_flag("seen_chazhan")
+    a "茶盏和酒盏分列，注子在温碗里温着。你一碰这桌子，旁边添茶的侍女可就记住你了。"
+    $ learn_clue("zhuzi_wenwan", "注子温碗与茶盏")
+    $ set_flag("shinv_remembers")
+    jump act1_hub
 
-        "张望：床榻与帷帐（内寝区域）":
-            $ n = store.chuangta_click_count.get(1, 0) + 1
-            $ store.chuangta_click_count[1] = n
-            if n == 1 and elapsed() < 10:
-                $ spend_time(1)
-                $ set_flag("seen_chuangta")
-                a "内寝边界，外客不宜久留。离远点看，别过去。"
-                $ learn_clue("neiqin_bianjie", "内寝边界")
-            else:
-                $ mark_exposed("连续张望内寝，被舒雅当场拦下")
-                jump act1_exposed
-            jump act1_hub
+label act1_obj_neiqin:
+    $ n = store.chuangta_click_count.get(1, 0) + 1
+    $ store.chuangta_click_count[1] = n
+    if n == 1 and elapsed() < 10:
+        $ spend_time(1)
+        $ set_flag("seen_chuangta")
+        a "内寝边界，外客不宜久留。离远点看，别过去。"
+        $ learn_clue("neiqin_bianjie", "内寝边界")
+    else:
+        $ mark_exposed("连续张望内寝，被舒雅当场拦下")
+        jump act1_exposed
+    jump act1_hub
 
-        "搜证：红漆羯鼓（鼓架）" if not flag("seen_jiegu"):
-            $ spend_time(1)
-            $ set_flag("seen_jiegu")
-            a "羯鼓。现在还没人敲，等会儿主人要亲自击鼓。他一敲鼓，这满堂的视线就要乱。"
-            $ learn_clue("jiegu", "羯鼓")
-            jump act1_hub
+label act1_obj_jiegu:
+    $ spend_time(1)
+    $ set_flag("seen_jiegu")
+    a "羯鼓。现在还没人敲，等会儿主人要亲自击鼓。他一敲鼓，这满堂的视线就要乱。"
+    $ learn_clue("jiegu", "羯鼓")
+    jump act1_hub
 
-        "向阿簪领取辛夷花" if not store.has_flower:
-            $ store.has_flower = True
-            a "花能搭桥。赠给谁，谁才愿意听你的试探话。但别乱送，送错人，聪明的可就不理你了。"
-            jump act1_hub
+label act1_flower:
+    $ store.has_flower = True
+    a "花能搭桥。赠给谁，谁才愿意听你的试探话。但别乱送，送错人，聪明的可就不理你了。"
+    jump act1_hub
 
-        "开启视线网络（不耗刻）":
-            scene bg act1 with dissolve
-            if flag("seen_dengguayi"):
-                narrator_c "多数人看琵琶，朱铣看韩熙载——视线更清晰：你还看到朱铣那条不看舞的轨迹。"
-                $ learn_clue("bukan_wu_de_ren_pre", "不看舞的人（前置）")
-            else:
-                narrator_c "多数人看琵琶，朱铣看韩熙载。"
-            jump act1_hub
-
-        "去找郎粲":
-            jump act1_langcan
-
-        "去找朱铣":
-            jump act1_zhuxian
-
-        "去找陈致雍":
-            jump act1_chenzhiyong
-
-        "去找李家明":
-            jump act1_lijiaming
-
-        "去找李姬":
-            jump act1_liji
-
-        "去找王屋山":
-            jump act1_wangwushan
-
-        "去找舒雅":
-            jump act1_shuya
-
-        "去找韩熙载":
-            jump act1_hanxizai
-
-        "（时间紧了，直接前往第二幕）" if store.ke_left <= 2:
-            jump act2_start
+label act1_vision:
+    scene bg act1 with dissolve
+    if flag("seen_dengguayi"):
+        narrator_c "多数人看琵琶，朱铣看韩熙载——视线更清晰：你还看到朱铣那条不看舞的轨迹。"
+        $ learn_clue("bukan_wu_de_ren_pre", "不看舞的人（前置）")
+    else:
+        narrator_c "多数人看琵琶，朱铣看韩熙载。"
+    jump act1_hub
 
 ## ---------------- 郎粲 ----------------
 label act1_langcan:

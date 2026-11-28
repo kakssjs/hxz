@@ -24,69 +24,48 @@ label act3_hub:
     $ zx_window_start3 = 3 if zx_wary else 6
     $ zx_window_end3 = 5 if zx_wary else 8
 
-    menu:
-        "【第三幕　暂歇】剩余 [ke_left] 刻 —— 选择要做的事"
+    call screen act3_scene
 
-        "搜证：金花帷帐大床（内寝区）":
-            $ store.chuangta_click_count[3] = store.chuangta_click_count[3] + 1
-            $ spend_time(1)
-            if store.chuangta_click_count[3] == 1:
-                a "床榻帷帐，内寝之地。外客不该走到这儿来。"
-                $ learn_clue("neiqin_bianjie3", "内寝边界（暂歇）")
-            else:
-                if flag("act3_shinv_watching") or flag("shinv_remembers"):
-                    $ mark_exposed("侍女死盯着你，连点两次床榻当场触发露相")
-                    jump act3_exposed
-                elif flag("shuya_mixed_familiar"):
-                    a "舒雅恰好过来替你挡了一下，没人注意到你又看了一次。"
-                else:
-                    a "你又看了一次，这回没人留意，但不要再试了。"
-            jump act3_hub
+## ---------------- 场景点触：物件搜证 ----------------
+label act3_obj_chuangta:
+    $ store.chuangta_click_count[3] = store.chuangta_click_count[3] + 1
+    $ spend_time(1)
+    if store.chuangta_click_count[3] == 1:
+        a "床榻帷帐，内寝之地。外客不该走到这儿来。"
+        $ learn_clue("neiqin_bianjie3", "内寝边界（暂歇）")
+    else:
+        if flag("act3_shinv_watching") or flag("shinv_remembers"):
+            $ mark_exposed("侍女死盯着你，连点两次床榻当场触发露相")
+            jump act3_exposed
+        elif flag("shuya_mixed_familiar"):
+            a "舒雅恰好过来替你挡了一下，没人注意到你又看了一次。"
+        else:
+            a "你又看了一次，这回没人留意，但不要再试了。"
+    jump act3_hub
 
-        "搜证：茶盏食几" if not flag("act3_seen_cha"):
-            $ spend_time(1)
-            $ set_flag("act3_seen_cha")
-            a "暂歇饮茶，茶盏和酒盏分列。这时候，谁起身、谁换座，最容易看清。"
-            $ learn_clue("chazhan3", "茶盏（暂歇）")
-            $ set_flag("act3_shinv_watching")
-            jump act3_hub
+label act3_obj_cha:
+    $ spend_time(1)
+    $ set_flag("act3_seen_cha")
+    a "暂歇饮茶，茶盏和酒盏分列。这时候，谁起身、谁换座，最容易看清。"
+    $ learn_clue("chazhan3", "茶盏（暂歇）")
+    $ set_flag("act3_shinv_watching")
+    jump act3_hub
 
-        "观察：彩绘山水屏风" if not flag("act3_seen_pingfeng"):
-            $ spend_time(1)
-            $ set_flag("act3_seen_pingfeng")
-            a "屏风后头暗，此时若有人要私语，必定挑这儿。"
-            jump act3_hub
+label act3_obj_pingfeng:
+    $ spend_time(1)
+    $ set_flag("act3_seen_pingfeng")
+    a "屏风后头暗，此时若有人要私语，必定挑这儿。"
+    jump act3_hub
 
-        "查看：竹编圆墩":
-            $ spend_time(1)
-            $ store.yuandun_risk = store.yuandun_risk + 1
-            if store.yuandun_risk == 1:
-                a "圆墩，下等人或侍女坐的。你弯腰看这个，太扎眼了。"
-            if store.yuandun_risk >= 2:
-                $ mark_exposed("侍女：‘画师在找掉落的物件吗？’——累计两次被盯上")
-                jump act3_exposed
-            jump act3_hub
-
-        "去找朱铣（袖中密笺）":
-            jump act3_zhuxian
-
-        "去找李家明":
-            jump act3_lijiaming
-
-        "去找舒雅":
-            jump act3_shuya
-
-        "询问侍女":
-            jump act3_shinv
-
-        "去找韩熙载":
-            jump act3_hanxizai
-
-        "去找王屋山/李姬":
-            jump act3_women
-
-        "（时间紧了，直接前往第四幕）" if store.ke_left <= 2 or has_clue("miji_dizheng"):
-            jump act4_start
+label act3_obj_yuandun:
+    $ spend_time(1)
+    $ store.yuandun_risk = store.yuandun_risk + 1
+    if store.yuandun_risk == 1:
+        a "圆墩，下等人或侍女坐的。你弯腰看这个，太扎眼了。"
+    if store.yuandun_risk >= 2:
+        $ mark_exposed("侍女：‘画师在找掉落的物件吗？’——累计两次被盯上")
+        jump act3_exposed
+    jump act3_hub
 
 ## ---------------- 朱铣：按袖藏笺核心交互 ----------------
 label act3_zhuxian:

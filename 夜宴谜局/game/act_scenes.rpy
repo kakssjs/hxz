@@ -1,0 +1,211 @@
+## 场景点触枢纽（v0.4 交互重做）
+## 三幕的"选择要做的事"菜单改为宴会全景点触：
+## - 金色墨点标记人物与物件，点人交谈、点物搜证
+## - 悬停显示名称与提示（tooltip）
+## - 右上更漏 HUD，左下功能牌（视线网络），右下条件性的"前往下一幕"
+## 交谈时仍切到 bg actX + 人物立绘（各幕 act*.rpy 原流程不变）
+
+image bg crowd = "images/backgrounds/crowd.jpg"
+
+################################################################################
+## 三幕枢纽画面
+################################################################################
+
+screen act1_scene():
+    ## 第一幕 · 听乐（暖光）
+    default tt = GetTooltip()
+
+    add "images/backgrounds/crowd.jpg"
+    add Solid("#3a1c0830")
+
+    use crowd_hotspots_act1
+    use act_hud("第一幕 · 听乐")
+
+    if store.ke_left <= 2:
+        textbutton "前往观舞 →" action Jump("act2_start") style "hud_nav" xpos 0.97 ypos 0.92 xanchor 1.0
+
+    use scene_tooltip(tt)
+
+
+screen act2_scene():
+    ## 第二幕 · 观舞（鼓声暖红）
+    default tt = GetTooltip()
+
+    add "images/backgrounds/crowd.jpg"
+    add Solid("#5a140838")
+
+    use crowd_hotspots_act2
+    use act_hud("第二幕 · 观舞")
+
+    if store.ke_left <= 2:
+        textbutton "前往暂歇 →" action Jump("act3_start") style "hud_nav" xpos 0.97 ypos 0.92 xanchor 1.0
+
+    use scene_tooltip(tt)
+
+
+screen act3_scene():
+    ## 第三幕 · 暂歇（夜色转沉）
+    default tt = GetTooltip()
+
+    add "images/backgrounds/crowd.jpg"
+    add Solid("#121a2e40")
+
+    use crowd_hotspots_act3
+    use act_hud("第三幕 · 暂歇")
+
+    if store.ke_left <= 2 or has_clue("miji_dizheng"):
+        textbutton "前往清吹 →" action Jump("act4_start") style "hud_nav" xpos 0.97 ypos 0.92 xanchor 1.0
+
+    use scene_tooltip(tt)
+
+
+################################################################################
+## 热区（坐标基于 crowd.jpg 1280x720 中的人物/陈设位置）
+################################################################################
+
+## 通用墨点按钮
+screen dot(x, y, tip, jump_to, size=1.0):
+    imagebutton:
+        idle Transform("images/ui/dot_idle.png", zoom=size)
+        hover Transform("images/ui/dot_hover.png", zoom=size)
+        xpos x ypos y xanchor 0.5 yanchor 0.5
+        action Jump(jump_to)
+        tooltip tip
+
+screen crowd_hotspots_act1():
+    ## —— 人物 ——
+    use dot(0.115, 0.58, "李姬｜点击交谈", "act1_liji")
+    use dot(0.265, 0.47, "韩熙载｜点击交谈", "act1_hanxizai")
+    use dot(0.605, 0.425, "郎粲｜点击交谈", "act1_langcan")
+    use dot(0.665, 0.545, "朱铣｜点击交谈", "act1_zhuxian")
+    use dot(0.555, 0.275, "陈致雍｜点击交谈", "act1_chenzhiyong")
+    use dot(0.462, 0.295, "李家明｜点击交谈", "act1_lijiaming")
+    use dot(0.70, 0.585, "王屋山｜点击交谈", "act1_wangwushan")
+    use dot(0.345, 0.27, "舒雅｜点击交谈", "act1_shuya")
+    ## 阿簪：领花（领过即消失）
+    if not store.has_flower:
+        use dot(0.045, 0.87, "阿簪｜领取辛夷花", "act1_flower", size=0.8)
+
+    ## —— 物件（搜过即消失）——
+    if not flag("seen_zuota"):
+        use dot(0.60, 0.52, "坐榻（罗汉床）｜搜证 · 1 刻", "act1_obj_zuota", size=0.9)
+    if not flag("seen_dengguayi"):
+        use dot(0.435, 0.72, "灯挂椅｜搜证 · 1 刻", "act1_obj_dengguayi", size=0.9)
+    if not flag("seen_pipa"):
+        use dot(0.10, 0.70, "曲颈琵琶｜搜证 · 1 刻", "act1_obj_pipa", size=0.9)
+    if not flag("seen_paiban"):
+        use dot(0.45, 0.415, "檀木拍板｜搜证 · 1 刻", "act1_obj_paiban", size=0.9)
+    if not flag("seen_pingfeng"):
+        use dot(0.14, 0.35, "彩绘山水屏风｜搜证 · 1 刻", "act1_obj_pingfeng", size=0.9)
+    if not flag("seen_chazhan"):
+        use dot(0.50, 0.615, "宴饮长桌与矮几｜搜证 · 1 刻", "act1_obj_chazhan", size=0.9)
+    if not flag("seen_jiegu"):
+        use dot(0.735, 0.66, "红漆羯鼓（鼓架）｜搜证 · 1 刻", "act1_obj_jiegu", size=0.9)
+    ## 内寝：反复张望有露相风险，标记不消失
+    use dot(0.86, 0.50, "床榻与帷帐（内寝）｜张望 · 1 刻（勿连看）", "act1_obj_neiqin", size=0.9)
+
+    ## 视线网络（不耗刻）
+    use nav_plaque(0.03, 0.92, "开启视线网络（不耗刻）", "act1_vision")
+
+
+screen crowd_hotspots_act2():
+    ## —— 人物 ——
+    use dot(0.265, 0.47, "韩熙载｜点击交谈", "act2_hanxizai")
+    use dot(0.665, 0.545, "朱铣｜点击交谈", "act2_zhuxian")
+    use dot(0.70, 0.585, "王屋山｜点击交谈", "act2_wangwushan")
+    use dot(0.345, 0.27, "舒雅｜点击交谈", "act2_shuya")
+    use dot(0.462, 0.295, "李家明｜点击交谈", "act2_lijiaming")
+    if not store.deming_left:
+        use dot(0.555, 0.275, "德明和尚｜点击交谈", "act2_deming")
+    elif not flag("act2_deming_gone_noted"):
+        use dot(0.555, 0.275, "德明已去｜查看空位", "act2_obj_deming_gone", size=0.8)
+
+    ## —— 物件 ——
+    if not flag("act2_seen_jiegu"):
+        use dot(0.735, 0.66, "红漆羯鼓与鼓槌（韩公擂鼓）｜搜证 · 1 刻", "act2_obj_jiegu", size=0.9)
+    if not flag("act2_seen_wuwu"):
+        use dot(0.695, 0.72, "六幺舞步（王屋山）｜搜证 · 1 刻", "act2_obj_wuwu", size=0.9)
+    if not flag("act2_seen_yizi"):
+        use dot(0.435, 0.72, "靠背椅（列席者）｜观察 · 1 刻", "act2_obj_yizi", size=0.9)
+
+    ## 视线网络（耗 1 刻）
+    use nav_plaque(0.03, 0.92, "开启视线网络（1 刻）", "act2_vision")
+
+
+screen crowd_hotspots_act3():
+    ## —— 人物 ——
+    use dot(0.665, 0.545, "朱铣｜点击交谈/观察", "act3_zhuxian")
+    use dot(0.462, 0.295, "李家明｜点击交谈", "act3_lijiaming")
+    use dot(0.345, 0.27, "舒雅｜点击交谈", "act3_shuya")
+    use dot(0.265, 0.47, "韩熙载｜点击交谈", "act3_hanxizai")
+    use dot(0.70, 0.585, "王屋山/李姬｜点击交谈", "act3_women")
+    use dot(0.42, 0.42, "侍女｜询问", "act3_shinv", size=0.8)
+
+    ## —— 物件 ——
+    ## 帷帐/圆墩：反复有露相风险，标记不消失
+    use dot(0.86, 0.50, "金花帷帐大床（内寝）｜查看 · 1 刻（勿连看）", "act3_obj_chuangta", size=0.9)
+    if not flag("act3_seen_cha"):
+        use dot(0.50, 0.615, "茶盏食几｜搜证 · 1 刻", "act3_obj_cha", size=0.9)
+    if not flag("act3_seen_pingfeng"):
+        use dot(0.14, 0.35, "彩绘山水屏风｜观察 · 1 刻", "act3_obj_pingfeng", size=0.9)
+    use dot(0.40, 0.78, "竹编圆墩｜查看 · 1 刻（勿连看）", "act3_obj_yuandun", size=0.9)
+
+
+################################################################################
+## HUD 与提示
+################################################################################
+
+screen act_hud(act_title):
+    frame:
+        style "hud_plaque"
+        xpos 0.985 ypos 0.03 xanchor 1.0
+
+        vbox:
+            spacing 2
+
+            text act_title:
+                style "hud_act"
+
+            text "更漏 · [ke_left] 刻":
+                style "hud_time"
+
+screen nav_plaque(x, y, caption, jump_to):
+    textbutton caption action Jump(jump_to) style "hud_nav" xpos x ypos y xanchor 0.0 yanchor 0.5
+
+screen scene_tooltip(tt):
+    if tt is not None:
+        text "[tt!t]":
+            style "hud_tip"
+            xpos 0.5 ypos 0.955 xanchor 0.5 yanchor 0.5
+
+style hud_plaque:
+    background Frame("gui/gm_panel.png", 28, 28, 28, 28)
+    padding (16, 10, 16, 10)
+
+style hud_act:
+    size 15
+    color "#9c8f72"
+
+style hud_time:
+    size 24
+    color "#f2e4bb"
+    outlines [(1, "#000000aa", 0, 1)]
+
+style hud_tip:
+    size 19
+    color "#e5d8b8"
+    text_align 0.5
+    outlines [(2, "#14100bcc", 0, 1)]
+
+style hud_nav is navigation_button
+style hud_nav_text is navigation_button_text
+
+style hud_nav:
+    background Frame("gui/gm_panel.png", 28, 28, 28, 28)
+    xpadding 16
+    ypadding 8
+
+style hud_nav_text:
+    size 20
+    idle_color "#d8c9a8"
+    hover_color "#f6e7bd"

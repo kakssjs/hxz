@@ -204,35 +204,30 @@ style input:
 screen choice(items):
     style_prefix "choice"
 
-    vpgrid:
-        cols 2
-        xysize (820, 510)
-        xpos 24
-        ypos 14
-        spacing 10
-        scrollbars "vertical"
-        mousewheel True
-        draggable True
+    vbox:
+        xalign 0.5
+        ypos 528
+        yanchor 1.0
+        spacing 8
 
         for i in items:
             textbutton i.caption action i.action
-
-        if len(items) % 2 == 1:
-            null
 
 
 style choice_button is button
 style choice_button_text is button_text
 
 style choice_button is default:
-    xsize 380
-    padding (16, 10, 16, 10)
+    xsize 640
+    xalign 0.5
+    padding (18, 9, 18, 9)
     background Frame("gui/gm_panel.png", 28, 28, 28, 28)
     hover_background Solid("#3a2610d9")
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
-    size 24
+    size 23
+    text_align 0.5
     idle_color "#d8c9a8"
     hover_color "#f6e7bd"
     outlines [(1, "#000000aa", 0, 1)]

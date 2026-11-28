@@ -32,68 +32,47 @@ label act2_hub:
     if store.exposed_this_act:
         jump act2_exposed
 
-    menu:
-        "【第二幕　观舞】剩余 [ke_left] 刻 —— 选择要做的事"
+    call screen act2_scene
 
-        "搜证：红漆羯鼓与鼓槌（韩熙载擂鼓）" if not flag("act2_seen_jiegu"):
-            $ spend_time(1)
-            $ set_flag("act2_seen_jiegu")
-            a "羯鼓，‘八音之首’，声音透空碎远。韩公亲自击鼓，挽起袖子，像个狂士。但你看他的眼睛，他没看鼓，他在看席间的人。"
-            if has_clue("jiegu"):
-                $ learn_clue("ziwu_yujing", "自污语境")
-            jump act2_hub
+## ---------------- 场景点触：物件搜证 ----------------
+label act2_obj_jiegu:
+    $ spend_time(1)
+    $ set_flag("act2_seen_jiegu")
+    a "羯鼓，‘八音之首’，声音透空碎远。韩公亲自击鼓，挽起袖子，像个狂士。但你看他的眼睛，他没看鼓，他在看席间的人。"
+    if has_clue("jiegu"):
+        $ learn_clue("ziwu_yujing", "自污语境")
+    jump act2_hub
 
-        "搜证：六幺舞步（王屋山）" if not flag("act2_seen_wuwu"):
-            $ spend_time(1)
-            $ set_flag("act2_seen_wuwu")
-            a "软舞六幺，重舞袖转身。她舞得很稳，但她的视线从来不跟着袖子走，她在看鼓槌。或者说，她在看敲鼓的人。"
-            $ learn_clue("liuyao", "六幺")
-            if flag("seen_pipa") and flag("liji_looked_zhuxian"):
-                $ learn_clue("wuzhe_huiwang", "舞者回望")
-            jump act2_hub
+label act2_obj_wuwu:
+    $ spend_time(1)
+    $ set_flag("act2_seen_wuwu")
+    a "软舞六幺，重舞袖转身。她舞得很稳，但她的视线从来不跟着袖子走，她在看鼓槌。或者说，她在看敲鼓的人。"
+    $ learn_clue("liuyao", "六幺")
+    if flag("seen_pipa") and flag("liji_looked_zhuxian"):
+        $ learn_clue("wuzhe_huiwang", "舞者回望")
+    jump act2_hub
 
-        "观察：靠背椅（列席者）" if not flag("act2_seen_yizi"):
-            $ spend_time(1)
-            $ set_flag("act2_seen_yizi")
-            a "榻是高坐具，椅子也是。你看，鼓声这么急，坐在椅子上的人，脚尖都在跟着打节拍，唯独一个人没有。"
-            $ learn_clue("gaoxing_zuoju", "高型坐具")
-            jump act2_hub
+label act2_obj_yizi:
+    $ spend_time(1)
+    $ set_flag("act2_seen_yizi")
+    a "榻是高坐具，椅子也是。你看，鼓声这么急，坐在椅子上的人，脚尖都在跟着打节拍，唯独一个人没有。"
+    $ learn_clue("gaoxing_zuoju", "高型坐具")
+    jump act2_hub
 
-        "开启【视线网络】（耗时1刻观察）":
-            $ spend_time(1)
-            if has_clue("liexi_qinshu"):
-                narrator_c "满堂视线大多汇聚在王屋山和鼓上。唯独朱铣，不看舞，视线在席间轮转——你能清晰看到他趁乱往榻侧挪步的轨迹。"
-            else:
-                narrator_c "满堂视线大多汇聚在王屋山和鼓上。唯独朱铣，不看舞，视线在席间轮转（看韩熙载、看舒雅、看榻边）。"
-            $ learn_clue("bukan_wu_de_ren", "不看舞的人")
-            jump act2_hub
+label act2_vision:
+    $ spend_time(1)
+    if has_clue("liexi_qinshu"):
+        narrator_c "满堂视线大多汇聚在王屋山和鼓上。唯独朱铣，不看舞，视线在席间轮转——你能清晰看到他趁乱往榻侧挪步的轨迹。"
+    else:
+        narrator_c "满堂视线大多汇聚在王屋山和鼓上。唯独朱铣，不看舞，视线在席间轮转（看韩熙载、看舒雅、看榻边）。"
+    $ learn_clue("bukan_wu_de_ren", "不看舞的人")
+    jump act2_hub
 
-        "去找德明和尚" if not store.deming_left:
-            jump act2_deming
-
-        "（德明已经走了，原位置空着）" if store.deming_left and not flag("act2_deming_gone_noted"):
-            $ set_flag("act2_deming_gone_noted")
-            a "他已经走了。"
-            $ learn_clue("deming_yiqu", "德明已去")
-            jump act2_hub
-
-        "去找朱铣":
-            jump act2_zhuxian
-
-        "去找韩熙载":
-            jump act2_hanxizai
-
-        "去找王屋山":
-            jump act2_wangwushan
-
-        "去找舒雅":
-            jump act2_shuya
-
-        "去找李家明":
-            jump act2_lijiaming
-
-        "（时间紧了，直接前往第三幕）" if store.ke_left <= 2:
-            jump act3_start
+label act2_obj_deming_gone:
+    $ set_flag("act2_deming_gone_noted")
+    a "他已经走了。"
+    $ learn_clue("deming_yiqu", "德明已去")
+    jump act2_hub
 
 ## ---------------- 德明和尚 ----------------
 label act2_deming:
